@@ -73,8 +73,8 @@ for (const width of [1440, 768, 390, 320]) {
     await expect(stages).toHaveCount(2)
     await expect(stages.locator('.labbit-gate-state')).toHaveText(['검증 완료', '검증 완료'])
     await expect(stages.nth(0)).toContainText('개인 FE PR 병합')
-    await expect(stages.nth(1).locator('h3')).toHaveText('인증·수업 Backend 연동')
-    await expect(stages.nth(1)).toContainText('인증·수업 화면을 실제 Backend에 연결해 브라우저에서 검증했습니다.')
+    await expect(stages.nth(1).locator('h3')).toHaveText('실환경 브라우저 검증')
+    await expect(stages.nth(1)).toContainText('실제 Backend 연동 및 인증·수업 브라우저 검증')
     await expect(validation).not.toContainText('Actual OpenStack VM E2E · Pending')
     await expect(validation).toContainText('READY 실습환경')
     await expect.poll(() => validation.locator('h2').evaluate(element => {

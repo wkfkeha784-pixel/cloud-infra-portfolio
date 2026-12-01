@@ -285,7 +285,7 @@ test('home: project summaries show results and open the matching case', async ({
   const labbit = additional.getByRole('article').filter({ hasText: 'Labbit' })
   await expect(labbit.getByText('최종 발표 준비', { exact: true })).toBeVisible()
   await expect(labbit.getByText(/권한 변경 후 이전 파일 차단/)).toBeVisible()
-  await expect(labbit.getByText(/DR 배포 검증·컨테이너 보안 CI 6\/6 통과/)).toBeVisible()
+  await expect(labbit.getByText(/DR 배포 검증 · 이미지 개선 PR CI 6\/6 통과/)).toBeVisible()
 
   for (const [slug, name] of [['durian', 'Team Durian'], ['bluebell', 'Bluebell'], ['onereport', 'OneReport'], ['labbit', 'Labbit']]) {
     const card = page.getByRole('article').filter({ hasText: name })

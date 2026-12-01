@@ -426,10 +426,10 @@ export const projects: Project[] = [
     },
     status: '최종 발표 준비',
     subtitle: 'AWS 중앙 SaaS · 기관 OpenStack 실습환경 · 멀티리전 DR',
-    problem: '교육기관의 반복적인 VM 생성·접속 안내·실습 종료 후 자원 정리를 자동화하고, 학생이 브라우저에서 실습할 수 있는 환경을 제공하는 서비스',
+    problem: '교육기관의 반복적인 실습 VM 생성·접속 안내·자원 정리 부담을 줄이는 브라우저 기반 실습 서비스.',
     role: 'Frontend·API/WSS·브라우저 검증 / Osaka DR Delivery·보안 CI',
     summary:
-      '팀과 함께 AWS 중앙 SaaS와 기관 OpenStack을 연결한 실습 플랫폼을 구축했습니다. 브라우저 실습환경 연동과 장애·권한 처리를 담당하고, 이후 오사카 DR 배포 준비와 컨테이너 보안 검증을 개선했습니다.',
+      'AWS와 기관 OpenStack을 연결한 실습 플랫폼. 브라우저 실습환경 연동, 인증·권한 및 장애 처리, 오사카 DR 배포 준비와 컨테이너 보안 검증을 담당했습니다.',
     tags: ['AWS EKS', 'OpenStack', 'Kubernetes', 'Helm', 'GitOps', 'React', 'TypeScript', 'WebSocket', 'GitHub Actions', 'Trivy', 'Vitest'],
     home: {
       group: 'additional',
@@ -438,7 +438,7 @@ export const projects: Project[] = [
       results: [
         { scope: 'MY', text: '터미널·파일 연동과 학생용 읽기 전용 Live 구현' },
         { scope: 'MY', text: '권한 변경 후 이전 파일 차단 · Provision·Reset 흐름 안정화' },
-        { scope: 'MY', text: 'DR 배포 검증·컨테이너 보안 CI 6/6 통과' },
+        { scope: 'MY', text: 'DR 배포 검증 · 이미지 개선 PR CI 6/6 통과' },
       ],
       note: '실제 브라우저 기능 검증 · DR 개별 시험 및 배포 안전 조건 검토',
       linkLabel: '서비스 구현·운영 검증 과정 보기',
@@ -452,14 +452,14 @@ export const projects: Project[] = [
       '권한·Generation 변경 뒤 stale Workspace File 숨김 (#136)',
       'Provision·LabSpec·Operation·Reset/Cleanup 사용자 Flow 회귀 (#143)',
       'ADMIN Installer 승인 URL 연동 (#133)',
-      'Osaka DR Delivery: NetworkPolicy 선언, Helm 회귀 테스트 및 복구 사전 검증 자동화',
-      '복구 절차·중단 조건과 개별 시험 증거 검토, maintenance 503 사용자 상태 처리',
+      '오사카 DR 배포 준비: NetworkPolicy 선언·Helm 회귀 테스트·복구 사전 점검 자동화',
+      '복구 절차·중단 조건 검토 및 점검 상태(503) 처리',
       'Backend 이미지 zlib 취약점 보완 및 PR 전용 이미지 검사·Smoke Test (#199)',
     ],
     projectResults: [
       'Terminal·File / LabSpec / Live / 사용자 Flow 관련 개인 FE PR 병합',
-      '인증·수업 화면을 실제 Backend에 연결해 브라우저에서 검증했습니다.',
-      '실제 READY 실습환경의 Terminal·File·Live 및 인증 상태 검증',
+      '실제 Backend 연동 및 인증·수업 브라우저 검증',
+      'READY 실습환경의 Terminal·File·Live 브라우저 검증',
     ],
     validation: ['Contract / Unit / CI', 'Actual Backend Browser', 'READY 실습환경 Browser Acceptance'],
     evidenceSnapshots: [
@@ -570,7 +570,7 @@ export const projects: Project[] = [
         note: 'Mapping 후보 조회·선택 UI를 API 계약과 PR 검사로 확인했습니다.',
       },
     ],
-    learned: '브라우저 연결과 권한 상태를 안전하게 관리하고, 복구 과정에서는 데이터·작업의 정합성과 배포 검증 조건을 구분해 확인했습니다. 코드 병합부터 이미지 검사와 실제 운영 검증까지 서로 다른 단계로 관리했습니다.',
+    learned: '브라우저 연결·권한 상태 관리, 복구 시 데이터·작업 정합성 검증, 코드 병합과 이미지 검사·운영 배포의 단계별 검증 경험.',
     evidence: [
       { label: 'Repository', href: 'https://github.com/ktcloud4-SL/labbit-app' },
       { label: 'PR #93 · owner-only / 오류 UX', href: 'https://github.com/ktcloud4-SL/labbit-app/pull/93' },
