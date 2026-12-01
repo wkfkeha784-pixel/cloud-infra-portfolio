@@ -421,7 +421,7 @@ export const projects: Project[] = [
     order: '04',
     name: 'Labbit',
     metadata: {
-      timeline: '2026.08.24–12.03 예정 · 9/17 개인 착수',
+      timeline: '2026.09.16–12.03 예정',
       team: '최종 발표자료 기준 7명',
     },
     status: '최종 발표 준비',
