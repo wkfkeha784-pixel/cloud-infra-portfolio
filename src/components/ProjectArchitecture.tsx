@@ -58,21 +58,21 @@ const views: Record<string, ArchitectureView> = {
     supporting: ['PostgreSQL 기반 상태 관리', 'Timeline REST · SSE로 진행 상태 전달'],
   },
   labbit: {
-    introduction: '브라우저에서 실습 환경을 신청하고, Terminal·파일·Live 화면으로 학습하는 가상 실습 플랫폼입니다.',
+    introduction: 'AWS 중앙 SaaS에서 수업과 실습 요청을 관리하고, 기관 Connector가 고객망 OpenStack의 학생별 실습 자원과 연결합니다.',
     lanes: [
-      { environment: '브라우저에서 사용하는 기능 · 병렬 경로', layout: 'parallel', nodes: [
-        { title: 'React 웹', detail: '수업·실습 관리 화면' },
-        { title: 'HTTP API', detail: '인증·수업·Workspace' },
-        { title: 'Terminal / File', detail: '세션·편집·저장' },
-        { title: 'Live WSS', detail: '학생 읽기 전용 출력' },
+      { environment: 'AWS 중앙 SaaS · 서비스 구성', layout: 'parallel', nodes: [
+        { title: 'React 웹', detail: '수업·Workspace·Terminal·File' },
+        { title: 'Route 53 / WAF / ALB', detail: '서비스 진입·보호' },
+        { title: 'EKS · Go Backend', detail: 'API·WSS·작업 상태 관리' },
+        { title: 'RDS PostgreSQL', detail: '작업·서비스 데이터' },
       ] },
-      { environment: '실습환경 구성 · 연결 대상', layout: 'parallel', nodes: [
-        { title: 'Backend', detail: '권한·실습 상태 확인' },
-        { title: 'Workspace', detail: 'Provision / Reset / Cleanup' },
-        { title: 'OpenStack 실습 VM', detail: 'Terminal·파일 실습 대상' },
+      { environment: '기관 고객망 · 실습환경', nodes: [
+        { title: 'Connector', detail: '중앙 SaaS로 Outbound WSS 443 연결' },
+        { title: 'OpenStack API', detail: 'Provision / Reset / Cleanup' },
+        { title: 'OpenStack 실습 VM', detail: '학생별 VM·Network·실습 접속' },
       ] },
     ],
-    supporting: ['HTTP API로 수업·실습 상태 조회', 'Terminal·File·Live는 각각 필요한 HTTP/WSS 경로로 통신'],
+    supporting: ['기관 Connector의 Outbound WSS로 중앙 SaaS와 연결, OpenStack 인증정보는 고객망 내부에 보관', '서울 Primary / 오사카 Warm Standby · RDS 비동기 복제 · Helm / Argo CD 배포 관리'],
   },
 }
 

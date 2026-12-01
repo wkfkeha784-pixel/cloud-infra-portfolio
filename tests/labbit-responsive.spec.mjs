@@ -16,15 +16,18 @@ for (const width of [1440, 768, 390, 320]) {
     await expect(page).toHaveURL(/\/projects\/labbit$/)
     await expect(page.locator('main h1')).toBeFocused()
     await page.evaluate(() => document.fonts.ready)
-    await expect(page.getByText('개발 진행 중', { exact: true })).toBeVisible()
+    await expect(page.getByText('최종 발표 준비', { exact: true })).toBeVisible()
 
     const toc = page.getByRole('navigation', { name: 'Labbit 사례 목차' })
     await expect(toc.getByRole('link')).toHaveCount(9)
-    await expect(toc.getByRole('link', { name: /Osaka DR 설계·준비/ })).toBeVisible()
+    await expect(toc.getByRole('link', { name: /Osaka DR·GitOps/ })).toBeVisible()
     await expect(page.locator('#evidence h2')).toHaveText('구현에서 배운 점')
     await expect(page.locator('#evidence h3')).toHaveCount(0)
-    await expect(page.locator('#dr').getByText(/실제 리전 전환·복구 시험/)).toBeVisible()
-    await expect(page.locator('.labbit-case')).toHaveCount(4)
+    await expect(page.locator('#dr')).toContainText('공식 통합 RTO/RPO는 미측정·미검증')
+    await expect(page.locator('#dr')).toContainText('DB 24개 테이블·71개 행 비교, 불일치 0건')
+    await expect(page.locator('#validation')).toContainText('CI 6/6 통과')
+    await expect(page.locator('#validation a[href="https://github.com/ktcloud4-SL/labbit-app/pull/199"]')).toHaveCount(1)
+    await expect(page.locator('#flow')).toContainText('Outbound WSS 443')
     await expect(page.locator('.labbit-case')).toHaveCount(4)
     await expect(page.locator('#validation details')).toHaveCount(0)
     await expect(page.locator('#validation .story-inline-reference a')).toHaveCount(3)
@@ -39,7 +42,7 @@ for (const width of [1440, 768, 390, 320]) {
     await expect(page.locator('#prototype .bluebell-case-result')).toContainText('capture 17 / 17')
     await expect(page.locator('#prototype .bluebell-case-result')).toContainText('CodeQL 후속 HEAD')
 
-    for (const id of ['overview', 'flow', 'workspace', 'session', 'http', 'prototype', 'validation', 'evidence']) {
+    for (const id of ['overview', 'flow', 'workspace', 'session', 'http', 'prototype', 'validation', 'dr', 'evidence']) {
       await toc.locator(`a[href$="#${id}"]`).click()
       const section = page.locator(`#${id}`)
       await expect(section).toBeFocused()
@@ -73,7 +76,7 @@ for (const width of [1440, 768, 390, 320]) {
     await expect(stages.nth(1).locator('h3')).toHaveText('인증·수업 Backend 연동')
     await expect(stages.nth(1)).toContainText('인증·수업 화면을 실제 Backend에 연결해 브라우저에서 검증했습니다.')
     await expect(validation).not.toContainText('Actual OpenStack VM E2E · Pending')
-    await expect(validation).not.toContainText('실제 OpenStack VM')
+    await expect(validation).toContainText('READY 실습환경')
     await expect.poll(() => validation.locator('h2').evaluate(element => {
       const top = element.getBoundingClientRect().top
       const headerBottom = document.querySelector('.site-header').getBoundingClientRect().bottom

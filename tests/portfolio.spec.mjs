@@ -110,10 +110,10 @@ test('onereport: PR evidence cards preserve validation snapshots and hide privat
   await expect(cards.locator('details')).toHaveCount(0)
 })
 
-test('labbit: evidence cards keep ongoing state, contract boundary, and PR snapshots visible', async ({ page }) => {
+test('labbit: evidence cards keep closeout state, contract boundary, and PR snapshots visible', async ({ page }) => {
   await page.goto('/projects/labbit', { waitUntil: 'networkidle' })
 
-  await expect(page.getByText('개발 진행 중', { exact: true })).toBeVisible()
+  await expect(page.getByText('최종 발표 준비', { exact: true })).toBeVisible()
 
   const cards = page.locator('.evidence-snapshot-card')
   await expect(cards).toHaveCount(4)
@@ -124,7 +124,9 @@ test('labbit: evidence cards keep ongoing state, contract boundary, and PR snaps
   await expect(cards.nth(3).getByText('PR 기록의 기존 UI HEAD: typecheck · lint · build PASS · Vitest 69 / 69')).toBeVisible()
 
   await expect(page.locator('#validation')).toContainText('권한/Generation 변경 후 이전 파일 캐시 차단')
-  await expect(page.locator('#validation')).not.toContainText('실제 OpenStack VM')
+  await expect(page.locator('#validation')).toContainText('READY 실습환경')
+  await expect(page.locator('#validation')).toContainText('CI 6/6 통과')
+  await expect(page.locator('#dr')).toContainText('공식 통합 RTO/RPO는 미측정·미검증')
 
   await expect(cards.nth(0).locator('details')).toHaveCount(0)
   await expect(cards.nth(0).getByText('2026-10-07 main 병합 · 최종 PR HEAD Web/Contracts/Go/CodeQL 검사 PASS')).toBeVisible()
@@ -247,7 +249,7 @@ test('project results: roles, recovery conditions and PoC outcomes remain readab
   const projects = page.getByRole('region', { name: '운영과 복구를 검증한 대표 프로젝트' })
   await expect(projects.getByText(/모니터링 인수/)).toBeVisible()
   await expect(projects.getByText('Terraform', { exact: true })).toBeVisible()
-  await expect(page.getByRole('region', { name: '서비스 구현과 팀 시스템 통합 경험' }).getByText(/Frontend·API\/WSS·브라우저 검증 \/ Osaka DR 설계·검증 준비/)).toBeVisible()
+  await expect(page.getByRole('region', { name: '서비스 구현과 팀 시스템 통합 경험' }).getByText(/Frontend·API\/WSS·브라우저 검증 \/ Osaka DR Delivery·보안 CI/)).toBeVisible()
 
   await page.goto('/projects/durian', { waitUntil: 'networkidle' })
   await expect(page.getByText('Terraform worker-03 Drift 분석·복구 검증 참여', { exact: true })).toBeVisible()
@@ -281,8 +283,9 @@ test('home: project summaries show results and open the matching case', async ({
   await expect(onereport).toContainText('Smoke 검증 통과')
   await expect(onereport).toContainText('규칙 기반 분석')
   const labbit = additional.getByRole('article').filter({ hasText: 'Labbit' })
-  await expect(labbit.getByText('개발 진행 중', { exact: true })).toBeVisible()
+  await expect(labbit.getByText('최종 발표 준비', { exact: true })).toBeVisible()
   await expect(labbit.getByText(/권한 변경 후 이전 파일 차단/)).toBeVisible()
+  await expect(labbit.getByText(/DR 배포 검증·컨테이너 보안 CI 6\/6 통과/)).toBeVisible()
 
   for (const [slug, name] of [['durian', 'Team Durian'], ['bluebell', 'Bluebell'], ['onereport', 'OneReport'], ['labbit', 'Labbit']]) {
     const card = page.getByRole('article').filter({ hasText: name })

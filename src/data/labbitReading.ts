@@ -9,13 +9,13 @@ export const labbitReading = {
     { id: 'http', number: '05', label: 'Mock·HTTP 경계', title: '개발 Mock과 Production HTTP의 경계' },
     { id: 'prototype', number: '06', label: '시제품·화면 캡처', title: '팀 검토를 위한 시제품과 화면 캡처' },
     { id: 'validation', number: '07', label: '후속 구현·연동 기록', title: '후속 Frontend 구현과 Backend 연동 기록' },
-    { id: 'dr', number: '08', label: 'Osaka DR 설계·준비', title: '서울–오사카 DR 설계와 검증 준비' },
+    { id: 'dr', number: '08', label: 'Osaka DR·GitOps', title: '서울–오사카 DR 설계와 복구 검증' },
     { id: 'evidence', number: '09', label: '구현에서 배운 점', title: '구현에서 배운 점' },
   ],
   highlights: [
     { result: 'Terminal·File 구현', context: '세션 재연결 · ETag 기반 파일 충돌 보호' },
-    { result: 'Live·파일 접근 보호', context: '서버 오류 시 연결 유지 · 권한 변경 시 이전 파일 차단' },
-    { result: '사용자 흐름 안정화', context: 'Provision·Reset/Cleanup 흐름 개선 · 회귀 검사' },
+    { result: 'DR 배포 검증', context: 'NetworkPolicy · Helm 회귀 · 복구 사전 점검' },
+    { result: '보안 CI 6/6', context: 'PR 이미지 Trivy 검사 · Smoke Test' },
   ],
   cases: [
     {
