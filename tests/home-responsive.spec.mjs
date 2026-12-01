@@ -17,7 +17,10 @@ for (const width of [1440, 768, 390, 320]) {
     await expect(page.getByRole('region', { name: '연락처' })).toBeVisible()
     // Result text should be readable without extra MY/PROJECT tags.
     const projectResults = page.locator('.project-card .project-results li')
-    await expect(projectResults).toHaveCount(9)
+    await expect(projectResults).toHaveCount(10)
+    const labbitResults = page.getByRole('article').filter({ hasText: 'Labbit' }).locator('.project-results li')
+    await expect(labbitResults).toHaveCount(3)
+    await expect(labbitResults).toContainText([/터미널·파일 연동/, /권한 변경 후 이전 파일 차단/, /이미지 개선 PR CI 6\/6 통과/])
     await expect(page.locator('.project-card .project-result-scope')).toHaveCount(0)
     for (const result of await projectResults.all()) {
       await expect(result).toBeVisible()
