@@ -1,9 +1,24 @@
 import { useEffect } from 'react'
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { matchPath, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Home from './pages/Home'
 import ProjectDetail from './pages/ProjectDetail'
+import { projects } from './data/projects'
+
+const homeTitle = '박희철 | Cloud Infrastructure Engineer'
+
+function RouteTitle() {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    const match = matchPath('/projects/:slug', pathname)
+    const project = projects.find((item) => item.slug === match?.params.slug)
+    document.title = project ? `${project.name} | 박희철 포트폴리오` : homeTitle
+  }, [pathname])
+
+  return null
+}
 
 function RouteScrollBehavior() {
   const { pathname, hash } = useLocation()
@@ -67,6 +82,7 @@ function RouteScrollBehavior() {
 export default function App() {
   return (
     <>
+      <RouteTitle />
       <RouteScrollBehavior />
       <a className="skip-link" href="#main-content">본문으로 건너뛰기</a>
       <Header />
