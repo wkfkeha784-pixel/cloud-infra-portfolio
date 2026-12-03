@@ -19,7 +19,8 @@ export default function Header() {
     }}>
       <div className="container header-inner">
         <Link className="brand" to="/" aria-label="박희철 포트폴리오 홈" onClick={() => setOpen(false)}>
-          PH<span>.</span>
+          <img src="/favicon.svg" width="28" height="28" alt="" />
+          <span>jaradom</span>
         </Link>
 
         <button

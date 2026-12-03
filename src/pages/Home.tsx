@@ -7,7 +7,7 @@ const additionalProjects = projects.filter((project) => project.home.group === '
 
 export default function Home() {
   return (
-    <>
+    <div className="home-page">
       <section className="hero">
         <div className="container hero-grid">
           <div>
@@ -24,34 +24,15 @@ export default function Home() {
               <a className="text-link" href="https://github.com/wkfkeha784-pixel" target="_blank" rel="noreferrer">
                 GitHub ↗
               </a>
+              <a className="text-link" href="https://wkfkeha784-pixel.github.io/" target="_blank" rel="noreferrer">기술 블로그 ↗</a>
             </div>
           </div>
 
           <nav className="hero-projects" aria-labelledby="hero-projects-title">
             <h2 id="hero-projects-title">먼저 볼 프로젝트</h2>
             <ol className="hero-project-list">
-              <li>
-                <Link to="/projects/durian" className="hero-project-link">
-                  <span className="hero-project-number" aria-hidden="true">01</span>
-                  <span className="hero-project-copy">
-                    <span className="hero-project-name">Team Durian</span>
-                    <strong>수강신청 폭주 대응 대기열 서비스</strong>
-                    <span className="hero-project-description">Kafka·KEDA 확장 검증 · 단일 Worker 복구</span>
-                  </span>
-                  <span className="hero-project-arrow" aria-hidden="true">↗</span>
-                </Link>
-              </li>
-              <li>
-                <Link to="/projects/bluebell" className="hero-project-link">
-                  <span className="hero-project-number" aria-hidden="true">02</span>
-                  <span className="hero-project-copy">
-                    <span className="hero-project-name">Bluebell</span>
-                    <strong>장애 복구·모니터링 웹 API 운영환경</strong>
-                    <span className="hero-project-description">AWS Web–WAS · 교체 후 서비스 응답 검증</span>
-                  </span>
-                  <span className="hero-project-arrow" aria-hidden="true">↗</span>
-                </Link>
-              </li>
+              <li><Link to="/projects/durian" className="hero-project-link">Team Durian <span aria-hidden="true">↗</span></Link></li>
+              <li><Link to="/projects/bluebell" className="hero-project-link">Bluebell <span aria-hidden="true">↗</span></Link></li>
             </ol>
           </nav>
         </div>
@@ -60,7 +41,6 @@ export default function Home() {
       <section className="section section-muted" id="projects" aria-labelledby="projects-title">
         <div className="container">
           <div className="section-heading">
-            <span className="eyebrow">SELECTED PROJECTS</span>
             <h2 id="projects-title">운영과 복구를 검증한 대표 프로젝트</h2>
           </div>
           <div className="featured-project-list">
@@ -74,7 +54,6 @@ export default function Home() {
       <section className="section additional-projects" aria-labelledby="additional-projects-title">
         <div className="container">
           <div className="section-heading compact">
-            <span className="eyebrow">MORE PROJECTS</span>
             <h2 id="additional-projects-title">서비스 구현과 팀 시스템 통합 경험</h2>
           </div>
           <div className="additional-project-list">
@@ -88,7 +67,6 @@ export default function Home() {
       <section className="section" id="experience" aria-labelledby="experience-title">
         <div className="container home-info-grid">
           <div>
-            <span className="eyebrow">EXPERIENCE & EDUCATION</span>
             <h2 id="experience-title">경력과 학력</h2>
           </div>
           <div className="timeline">
@@ -124,7 +102,6 @@ export default function Home() {
       <section className="section section-muted" aria-labelledby="qualifications-title">
         <div className="container home-info-grid">
           <div>
-            <span className="eyebrow">QUALIFICATIONS</span>
             <h2 id="qualifications-title">보유 자격</h2>
           </div>
           <ul className="qualification-list">
@@ -137,7 +114,6 @@ export default function Home() {
       <section className="section contact-section" id="contact" aria-labelledby="contact-title">
         <div className="container contact-card">
           <div>
-            <span className="eyebrow">CONTACT</span>
             <h2 id="contact-title">연락처</h2>
           </div>
           <div className="contact-links">
@@ -148,6 +124,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   )
 }
