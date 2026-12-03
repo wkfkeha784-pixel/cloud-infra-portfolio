@@ -80,3 +80,64 @@
   .home-page .contact-links a{grid-template-columns:1fr;gap:3px}
   .home-page #projects,.home-page #experience,.home-page #contact{scroll-margin-top:80px}
 }
+
+/* Phase 2: common reading layout across all existing detail pages.
+ * Retain actual diagrams, evidence, content, anchors and TOC behavior. */
+main:has(.project-hero){background:#fff;--navy:#252525;--text:#252525;--muted:#656565;--line:#e5e5e5;--teal:#285a92;--teal-soft:#f5f7fa;--surface:#fff;--surface-muted:#fff}
+main .project-hero{background:none;padding:38px 0 24px;border-bottom:1px solid var(--line)}
+main .project-hero>.container,main .project-quick-read>.container{width:min(100% - 48px,1060px)}
+main .project-hero .back-link{margin-bottom:20px;font-size:14px;color:var(--teal)}
+main .project-hero .eyebrow{letter-spacing:0;font-size:12px;font-weight:500;color:var(--muted)}
+main .project-hero h1{font-size:clamp(28px,4vw,38px);line-height:1.45;letter-spacing:-.035em}
+main .durian-project-name,main .bluebell-project-name{font-size:14px;line-height:1.6;color:var(--muted);margin-bottom:6px}
+main .durian-headline,main .bluebell-headline{font-size:clamp(25px,4vw,36px);line-height:1.45}
+main .project-detail-summary{font-size:16px;line-height:1.8}
+main .durian-highlights,main .bluebell-highlights{gap:0;border-top:1px solid var(--line)}
+main .durian-highlights>div,main .bluebell-highlights>div{padding:14px 18px;border:0;border-radius:0;background:none}
+main .durian-highlights>div:first-child,main .bluebell-highlights>div:first-child{padding-left:0}
+main .durian-highlights>div+div,main .bluebell-highlights>div+div{border-left:1px solid var(--line)}
+main .project-quick-read{background:none;border-block:0;padding:22px 0}
+main .project-quick-title .eyebrow{letter-spacing:0;color:var(--muted);font-size:12px}
+main .project-quick-title h2{font-size:20px}
+main .project-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+main .project-quick-item{padding:12px 0;border:0;border-radius:0;background:none;border-top:1px solid var(--line)}
+main .project-quick-item dt{color:var(--muted);font-weight:600;margin-bottom:5px}
+main .project-quick-item dd{color:var(--text)}
+main .durian-layout,main .bluebell-layout{width:min(100% - 48px,1180px);grid-template-columns:180px minmax(0,1fr);gap:28px;padding-top:28px;padding-bottom:36px}
+main .durian-toc,main .bluebell-toc{padding:0}
+main .durian-toc nav,main .bluebell-toc nav{background:none;border:0;border-radius:0;padding:0 10px 0 0;border-right:1px solid var(--line)}
+main .durian-toc a,main .bluebell-toc a{font-size:13px;line-height:1.65;color:var(--muted);padding:8px 4px}
+main .durian-toc a:hover,main .bluebell-toc a:hover{color:var(--teal);background:transparent;text-decoration:underline}
+main .durian-section,main .bluebell-section{padding:32px 0}
+main .durian-section:first-child,main .bluebell-section:first-child{padding-top:0}
+main .durian-section-heading,main .bluebell-section-heading{gap:10px;margin-bottom:20px}
+main .durian-section-heading h2,main .bluebell-section-heading h2{font-size:clamp(21px,3vw,26px);line-height:1.5}
+main .durian-section-heading>.eyebrow,main .bluebell-section-heading>.eyebrow{color:var(--muted);letter-spacing:0}
+main .durian-case-copy p,main .bluebell-case-copy p{color:var(--text)}
+main .durian-case-result,main .bluebell-case-result{border-radius:0;border-left:2px solid #94a3b8;background:#f7f8fa;padding:16px 18px}
+main .story-architecture-lane{border-radius:5px;background:#fafafa}
+main .story-architecture-node{border-radius:4px}
+main .story-architecture-support p{background:#f5f7fa;border-left-color:#94a3b8}
+/* Show evidence at available reading width, capped at its true raster size.
+ * No fixed height, cropping, filters, or pixel-generating enhancement. */
+main .project-video-figure,main .evidence-snapshot-figure{width:100%;max-width:none;padding:0;margin:24px 0 12px;border:0;border-radius:0;background:none;overflow:visible}
+main .project-video-figure img.evidence-image,main .evidence-snapshot-figure img.evidence-image{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;background:transparent;border-radius:0;margin:0 auto}
+main .project-video-figure figcaption,main .evidence-snapshot-figure figcaption{margin:8px 0 0;padding:0;color:var(--muted);font-size:13px;line-height:1.7;border:0}
+.evidence-image-tools{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:5px;font-size:12px;align-items:baseline;color:var(--muted)}
+.evidence-image-tools a{color:var(--teal);text-decoration:underline;text-underline-offset:3px;min-height:24px;display:inline-flex;align-items:center}
+main .next-project{background:none;border-top:1px solid var(--line);color:var(--text);padding:24px 0}
+main .next-project span{color:var(--muted);letter-spacing:0}
+main .next-project a{font-size:15px;color:var(--teal)}
+@media(max-width:960px){
+ main .durian-layout,main .bluebell-layout{grid-template-columns:minmax(0,1fr);gap:24px}
+ main .durian-toc nav,main .bluebell-toc nav{border-right:0;border-bottom:1px solid var(--line);padding:0 0 12px}
+}
+@media(max-width:760px){
+ main .project-hero{padding:26px 0 18px}
+ main .project-hero>.container,main .project-quick-read>.container,main .durian-layout,main .bluebell-layout{width:calc(100% - 32px)}
+ main .durian-highlights>div,main .bluebell-highlights>div{padding:12px 0}
+ main .durian-highlights>div+div,main .bluebell-highlights>div+div{border-left:0;border-top:1px solid var(--line)}
+ main .project-quick-grid{grid-template-columns:minmax(0,1fr)}
+ main .durian-section,main .bluebell-section{padding:24px 0}
+ main .durian-case-result,main .bluebell-case-result{padding:12px}
+}

@@ -1,3 +1,4 @@
+import { EvidenceImage, EvidenceImageLink } from '../components/EvidenceImage'
 import ProjectQuickRead from '../components/ProjectQuickRead'
 import ProjectArchitecture from '../components/ProjectArchitecture'
 import VideoStill from '../components/VideoStill'
@@ -47,8 +48,8 @@ function EvidenceCase({ item, title, problem, action, children }: {
       </div>
       {item.image && (
         <figure className="evidence-snapshot-figure bluebell-evidence-figure">
-          <img src={item.image} alt={item.imageAlt ?? item.title} />
-          {item.imageCaption && <figcaption>{item.imageCaption}</figcaption>}
+          <EvidenceImage src={item.image} alt={item.imageAlt ?? item.title} />
+          <figcaption>{item.imageCaption}<EvidenceImageLink src={item.image} alt={item.imageAlt ?? item.title} /></figcaption>
         </figure>
       )}
     </article>
