@@ -106,7 +106,7 @@ export default function OneReportDetail({ project }: { project: Project }) {
           </ReadingSection>
 
           <ReadingSection section={boundary}>
-            <div className="team-implementation onereport-proposal" aria-label="사업 제안 아키텍처">
+            <div className="onereport-proposal" aria-label="사업 제안 아키텍처">
               <h3>사업 제안 아키텍처 (설계 구상)</h3>
               <p>팀의 사업 제안서는 실제 AWS PoC와 별도로 KT G-Cloud 기반의 확장 구조를 제시했습니다. 아래 구성은 도입을 가정한 설계이며 배포·부하·장애복구 검증 결과가 아닙니다.</p>
               <dl className="implementation-features">
