@@ -1,3 +1,4 @@
+import ProjectImplementation from './ProjectImplementation'
 import type { Project } from '../data/projects'
 
 type ArchitectureLane = { environment: string; nodes: { title: string; detail: string }[]; layout?: 'flow' | 'parallel' }
@@ -9,14 +10,14 @@ const views: Record<string, ArchitectureView> = {
     lanes: [
       { environment: '요청 제어 · Kubernetes / OpenStack', nodes: [
         { title: '사용자', detail: '수강신청 요청' },
-        { title: 'Kong Ingress', detail: '서비스 진입' },
+        { title: 'Octavia / Kong Ingress', detail: '외부 요청 분산·라우팅' },
         { title: 'Redis Waiting Room', detail: '진입 제어·대기열' },
-        { title: 'Producer', detail: '작업 메시지 발행' },
+        { title: 'CAPTCHA / Enroll API', detail: '검증·Producer 메시지 발행' },
       ] },
       { environment: '비동기 처리 · Kubernetes / OpenStack', nodes: [
         { title: 'Kafka', detail: '요청 메시지 큐' },
         { title: 'Consumer', detail: '비동기 처리' },
-        { title: 'MariaDB', detail: '신청 데이터' },
+        { title: 'MariaDB', detail: '신청 데이터·Unique 제약' },
       ] },
     ],
     supporting: ['Kafka Lag를 기준으로 KEDA가 Consumer 수 조절', 'Prometheus·Grafana로 서비스 상태 확인'],
@@ -81,6 +82,7 @@ export default function ProjectArchitecture({ project }: { project: Project }) {
   if (!view) return null
 
   return (
+    <>
     <figure className="story-architecture" aria-label={`${project.name} 서비스 아키텍처`}>
       <p className="story-architecture-intro">{view.introduction}</p>
       {view.lanes.map((lane, index) => (
@@ -103,5 +105,7 @@ export default function ProjectArchitecture({ project }: { project: Project }) {
         {view.supporting.map((item) => <p key={item}>{item}</p>)}
       </div>
     </figure>
+    <ProjectImplementation slug={project.slug} />
+    </>
   )
 }

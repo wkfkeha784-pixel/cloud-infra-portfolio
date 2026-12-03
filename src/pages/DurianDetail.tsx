@@ -52,7 +52,7 @@ export default function DurianDetail({ project }: { project: Project }) {
     <div className="durian-detail">
       <section className="project-hero durian-hero">
         <div className="container">
-          <Link className="back-link" to="/#projects">← Selected Projects</Link>
+          <Link className="back-link" to="/#projects">← 대표 프로젝트</Link>
           <span className="eyebrow">PROJECT {project.order} · KUBERNETES OPERATIONS</span>
           <h1>
             <span className="durian-project-name">{project.name}</span>{' '}
@@ -109,8 +109,8 @@ export default function DurianDetail({ project }: { project: Project }) {
             <ProjectArchitecture project={project} />
             <VideoStill
               src="/evidence/video/durian-service.webp"
-              alt="Durian 수강신청 웹서비스에서 학생 입장 완료와 강좌 목록이 표시된 실제 화면"
-              caption="시연 당시 수강신청 화면. 학생 입장과 강좌 조회·신청 기능을 구현했습니다."
+              alt="Durian 시연에서 학생 입장 완료와 개설 강좌 및 신청 상태 요약 지표가 표시된 화면"
+              caption="QueuePilot 수강신청 시연 · 입장 완료와 강좌·신청 상태 요약 영역. 강좌 목록은 원본 화면에서 확인할 수 있습니다."
             />
           </CaseSection>
 
@@ -126,6 +126,7 @@ export default function DurianDetail({ project }: { project: Project }) {
                   </ol>}
                 </CaseCopy>
                 <CaseResult facts={loadSnapshot.facts} />
+                <p className="implementation-scope">HTTP 300/300은 비동기 요청 수락 기준입니다. DB 300건 Commit 또는 지속 처리량·P95를 측정한 결과는 아닙니다.</p>
                 
               </article>
             )}
@@ -176,12 +177,11 @@ export default function DurianDetail({ project }: { project: Project }) {
             {healthSnapshot && <RuntimeEvidence item={healthSnapshot} />}
             <VideoStill
               src="/evidence/video/durian-monitoring.webp"
-              alt="Durian Kafka 및 KEDA 관측을 위해 사용한 Grafana 대시보드의 실제 시연 화면"
-              caption="시연 당시 Grafana 대시보드."
+              alt="Durian Grafana에서 Kafka Messages per second의 패널 제목, 시계열, 축과 범례가 모두 표시된 실제 시연 화면"
+              caption="시연 당시 Kafka 메시지 처리율 패널. 이 정지 화면은 관측 화면의 예시이며, 8/10 Consumer 1→4→1 시험의 직접 증빙과는 구분합니다."
             />
             <div className="durian-closing">
-              {project.learned && <div><h3>운영에서 배운 점</h3><p>{project.learned}</p></div>}
-              <div><h3>다음 검증 과제</h3><p>{durianReading.cases.operations.followup}</p></div>
+              {project.learned && <div><h3>운영에서 배운 점</h3><p>{project.learned}</p><p>대기실부터 신청 처리, 자동 확장, 복구와 모니터링까지 연결해 개별 기술이 아니라 서비스 전체 운영 흐름을 이해하는 경험이었습니다.</p></div>}
               {project.evidence.length > 0 && <div className="evidence-links">{project.evidence.map((item) => <a key={item.href} href={item.href} target="_blank" rel="noreferrer">{item.label} ↗</a>)}</div>}
             </div>
           </CaseSection>

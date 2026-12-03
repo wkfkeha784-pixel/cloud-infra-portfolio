@@ -2,8 +2,8 @@ import { test, expect } from '@playwright/test'
 import fs from 'node:fs/promises'
 
 const shots = {
-  durian: [['durian-service.webp',1528,978],['durian-monitoring.webp',1581,912]],
-  bluebell: [['bluebell-service.webp',1490,875],['bluebell-target-healthy.webp',1653,220],['replacement-target-healthy.svg',240,114],['bluebell-monitoring.webp',1595,870]],
+  durian: [['durian-admission-panel.svg',1528,655],['durian-kafka-panel.svg',1032,378]],
+  bluebell: [['bluebell-message-panel.svg',714,280],['bluebell-target-healthy.webp',1653,220],['replacement-target-healthy.svg',240,114],['bluebell-cpu-memory-panel.svg',1455,299]],
 }
 
 test.beforeAll(async () => { await fs.mkdir('artifacts/screenshots', { recursive: true }) })
@@ -22,7 +22,7 @@ for (const width of [1440,768,390,320]) {
         expect(box.x).toBeGreaterThanOrEqual(-1)
         expect(box.x+box.width).toBeLessThanOrEqual(width+1)
         const figure = shot.locator('..')
-        await expect(figure.locator('figcaption a')).toHaveAttribute('href',await shot.getAttribute('src'))
+        await expect(figure.locator('figcaption a')).toHaveAttribute('href',await shot.getAttribute('data-source-image'))
         await expect(figure.locator('figcaption a')).toHaveAttribute('target','_blank')
         await expect(figure.locator('figcaption')).toContainText(`${w} × ${h} px`)
         if (width===1440 && w>1000) expect(box.width).toBeGreaterThanOrEqual(850)

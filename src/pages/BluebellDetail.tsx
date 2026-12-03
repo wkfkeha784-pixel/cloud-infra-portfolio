@@ -49,7 +49,7 @@ function EvidenceCase({ item, title, problem, action, children }: {
       {item.image && (
         <figure className="evidence-snapshot-figure bluebell-evidence-figure">
           <EvidenceImage src={item.image} alt={item.imageAlt ?? item.title} />
-          <figcaption>{item.imageCaption}<EvidenceImageLink src={item.image} alt={item.imageAlt ?? item.title} /></figcaption>
+          <figcaption>{item.image.endsWith("bluebell-monitoring.webp") ? "시연 당시 Grafana CPU·메모리 관측 패널. 교체 노드 복구 시험의 직접 증빙과는 구분합니다." : item.imageCaption}<EvidenceImageLink src={item.image} alt={item.imageAlt ?? item.title} /></figcaption>
         </figure>
       )}
     </article>
@@ -64,7 +64,7 @@ export default function BluebellDetail({ project }: { project: Project }) {
     <div className="bluebell-detail">
       <section className="project-hero bluebell-hero">
         <div className="container">
-          <Link className="back-link" to="/#projects">← Selected Projects</Link>
+          <Link className="back-link" to="/#projects">← 대표 프로젝트</Link>
           <span className="eyebrow">PROJECT {project.order} · CLOUD INFRASTRUCTURE</span>
           <h1><span className="bluebell-project-name">{project.name}</span>{' '}<span className="bluebell-headline">{bluebellReading.headline}</span></h1>
           <p className="bluebell-subtitle">{project.subtitle}</p>
@@ -109,8 +109,8 @@ export default function BluebellDetail({ project }: { project: Project }) {
             <ProjectArchitecture project={project} />
             <VideoStill
               src="/evidence/video/bluebell-service.webp"
-              alt="Bluebell Web WAS DB 하이브리드 3-Tier 구조에서 작동하는 방명록 서비스 실제 시연 화면"
-              caption="팀이 구현한 방명록 서비스. Web·WAS를 거쳐 MariaDB에 저장되는 흐름을 확인했습니다."
+              alt="Bluebell 방명록 서비스에서 실제 메시지와 상세 수정 삭제 버튼을 확인한 시연 화면"
+              caption="방명록 조회 및 메시지 관리 시연 · 저장된 메시지와 상세·수정·삭제 기능. 전체 입력 화면은 원본 보기에서 확인할 수 있습니다."
             />
           </ReadingSection>
 
@@ -140,7 +140,6 @@ export default function BluebellDetail({ project }: { project: Project }) {
             <div className="bluebell-closing">
               <div><h3>서비스와 관측까지 확인한 복구 기준</h3><p>{project.learned}</p></div>
               <div><h3>프로젝트에서 배운 점</h3><p>노드 생성, 서비스 편입, 요청 응답과 관측 복원을 한 흐름으로 확인하며 각 담당 영역의 완료 기준을 연결했습니다.</p></div>
-              <div><h3>다음 검증 과제</h3><p>{bluebellReading.followup}</p></div>
               
             </div>
           </ReadingSection>

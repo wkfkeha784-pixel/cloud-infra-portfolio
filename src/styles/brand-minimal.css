@@ -171,3 +171,21 @@ main .next-project a{font-size:15px;color:var(--teal)}
 
 /* Keep the service purpose distinct from the original technical architecture. */
 .home-page .project-architecture-summary{font-size:13px;line-height:1.65;color:var(--muted);margin:4px 0 0;overflow-wrap:anywhere;word-break:keep-all}
+
+/* Team presentation as a readable web case study, not additional decorative cards. */
+.team-implementation{margin:30px 0 28px;color:var(--text);line-height:1.75}
+.team-implementation h3{font-size:19px;line-height:1.5;margin:24px 0 10px;color:var(--text)}
+.team-implementation p,.implementation-features dd{font-size:15px;line-height:1.8;color:var(--text);margin:0 0 12px;overflow-wrap:anywhere;word-break:keep-all}
+.implementation-features{margin:18px 0 24px}
+.implementation-features>div{border-top:1px solid var(--line);padding:15px 0}
+.implementation-features dt{font-weight:650;font-size:16px;margin:0 0 4px;color:var(--text)}
+.implementation-features dd{margin:0}
+.implementation-flow{margin:24px 0}
+.implementation-flow ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 16px;padding:0;margin:12px 0}
+.implementation-flow li{display:flex;align-items:baseline;gap:9px;min-width:0;padding:10px 6px;border-top:1px solid var(--line);font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+.flow-step-number{flex:none;color:var(--teal);font-size:12px;font-weight:650}
+.implementation-flow figcaption,.implementation-scope{font-size:13px!important;color:var(--muted)!important;line-height:1.7}
+.evidence-image-tools{font-size:12px;gap:4px 12px;margin-top:3px}
+.home-page .project-card .project-details{gap:13px}
+.home-page .project-card .project-results li{margin:5px 0}
+@media(max-width:760px){.implementation-flow ol{grid-template-columns:minmax(0,1fr);gap:0}.implementation-flow li{padding:10px 0}.team-implementation{margin:24px 0}}
