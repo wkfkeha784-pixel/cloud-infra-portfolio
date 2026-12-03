@@ -240,3 +240,21 @@ main .next-project a{font-size:15px;color:var(--teal)}
 .implementation-topic{scroll-margin-top:88px}
 .evidence-image-tools .evidence-panel-link{font-weight:600}
 @media(max-width:540px){.implementation-topic-nav ol{display:grid;grid-template-columns:1fr;gap:0}.implementation-topic-nav a{min-height:44px}.evidence-image-tools a{min-height:44px}}
+
+/* Consistent home reading shell: use the desktop gutter for navigation, not decoration. */
+.home-page .home-reading-layout{display:grid;grid-template-columns:180px minmax(0,1fr);gap:28px;width:min(100% - 48px,1180px);margin:0 auto;align-items:start}
+.home-page .home-reading-content{min-width:0}
+.home-page .home-reading-content .container{width:100%;max-width:none}
+.home-toc{position:sticky;top:104px;max-height:calc(100vh - 128px);overflow-y:auto;margin-top:48px;padding-right:10px;border-right:1px solid var(--line)}
+.home-toc h2{font-size:15px;font-weight:650;line-height:1.5;margin:0 0 12px}
+.home-toc ol{display:grid;gap:3px;list-style:none;padding:0;margin:0}
+.home-toc a{display:flex;align-items:center;min-height:36px;padding:4px 4px 4px 0;color:var(--muted);font-size:13px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.home-toc a:hover,.home-toc a:focus-visible{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.home-page :is(#intro,#additional-projects,#qualifications){scroll-margin-top:88px}
+.home-page .hero-actions{display:flex;align-items:center;flex-wrap:wrap}
+.home-page .hero-actions a{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;line-height:1.5;font-size:14px;padding:0;margin:0;vertical-align:middle}
+.home-page .hero-actions a span,.home-page .hero-project-link span{display:inline-block;line-height:1;align-self:center}
+.home-page .hero-projects{align-items:center}
+.home-page .hero-project-link{line-height:1.5;padding:0}
+@media(max-width:960px){.home-page .home-reading-layout{display:block;width:min(100% - 48px,820px)}.home-toc{display:none}}
+@media(max-width:760px){.home-page .home-reading-layout{width:calc(100% - 32px)}.home-page :is(#intro,#additional-projects,#qualifications){scroll-margin-top:80px}.home-page .hero-actions a{min-height:44px}}

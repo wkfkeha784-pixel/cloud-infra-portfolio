@@ -17,11 +17,16 @@ test('home and detail introductions explain the service before the technical res
   await expect(page.locator('#project-bluebell-title')).toHaveText('방명록 웹 서비스 기반 하이브리드 인프라 구축')
   await expect(page.locator('article[aria-labelledby="project-bluebell-title"] .project-architecture-summary')).toHaveText('AWS Web/WAS와 Local DB를 연결한 하이브리드 3-Tier 구성')
   await expect(page.locator('.project-card .project-architecture-summary')).toHaveCount(4)
-  for (const [slug, description] of cases) {
+  for (const [slug] of cases) {
     await page.goto('/projects/'+slug)
-    const quick = page.locator('.project-quick-read')
-    await expect(quick.locator('.project-quick-item').first()).toContainText(description)
-    await expect(quick.locator('.project-quick-item').nth(2).locator('dd')).not.toHaveText('')
+    const hero = page.locator('.project-hero')
+    await expect(hero.locator('.project-detail-summary')).toHaveCount(1)
+    const heroTerms = {durian:'Kafka 비동기 처리',bluebell:'방명록 서비스를 운영하고',onereport:'복합사고 신고부터 기관 배정',labbit:'AWS와 기관 OpenStack을 연결한 실습 플랫폼'}
+    await expect(hero.locator('.project-detail-summary')).toContainText(heroTerms[slug])
+    await expect(hero.locator('.durian-highlights, .bluebell-highlights').locator('strong').first()).toBeVisible()
+    await expect(page.locator('.project-quick-read')).toHaveCount(0)
+    await expect(page.locator('#overview .project-metadata')).toBeVisible()
+    await expect(page.locator('#overview .check-list').first()).toBeVisible()
   }
   await page.goto('/projects/bluebell')
   await expect(page.locator('h1')).toContainText('방명록 웹 서비스 기반 하이브리드 인프라 구축')

@@ -1,4 +1,3 @@
-import ProjectQuickRead from '../components/ProjectQuickRead'
 import ProjectArchitecture from '../components/ProjectArchitecture'
 import VideoStill from '../components/VideoStill'
 import type { ReactNode } from 'react'
@@ -69,11 +68,8 @@ export default function DurianDetail({ project }: { project: Project }) {
               </div>
             ))}
           </div>
-          <p className="story-hero-caption">수강신청 폭주 상황을 <strong>대기열·비동기 처리·자동 확장</strong>으로 해결하고, 장애 복구와 관측까지 함께 검증했습니다.</p>
         </div>
       </section>
-
-      <ProjectQuickRead project={project} />
 
       <div className="container durian-layout">
         <aside className="durian-toc">

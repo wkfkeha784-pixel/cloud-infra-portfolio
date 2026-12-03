@@ -20,7 +20,7 @@ for (const width of [1440,768,390,320]) {
           for(const node of await visual.locator('.visual-node').all()) {
             expect(await node.evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(2)
           }
-          if(width===1440||width===390) await visual.screenshot({path:`artifacts/screenshots/visual-${slug}-${theme}-${width}-${index+1}.png`})
+          if(width===1440||width===390) await visual.screenshot({style:'.site-header,.skip-link{visibility:hidden!important}',path:`artifacts/screenshots/visual-${slug}-${theme}-${width}-${index+1}.png`})
         }
         expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(2)
         if(theme==='light'&&(width===1440||width===390)) {

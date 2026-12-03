@@ -1,5 +1,4 @@
 import { EvidenceImage, EvidenceImageLink } from '../components/EvidenceImage'
-import ProjectQuickRead from '../components/ProjectQuickRead'
 import ProjectArchitecture from '../components/ProjectArchitecture'
 import VideoStill from '../components/VideoStill'
 import type { ReactNode } from 'react'
@@ -79,8 +78,6 @@ export default function BluebellDetail({ project }: { project: Project }) {
           </div>
         </div>
       </section>
-
-      <ProjectQuickRead project={project} />
 
       <div className="container bluebell-layout">
         <aside className="bluebell-toc">

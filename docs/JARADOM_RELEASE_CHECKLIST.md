@@ -36,3 +36,5 @@
 - 6b0f641f Web CI/Browser QA 모두 success, artifact 15735058708 실제 확인. 현재 최신 관계도 추가 커밋에 대한 양 테마·4폭 검사 및 개별 캡처, 라이트 전체 캡처 필요. 이전 PASS를 최신 PASS로 취급하지 않는다.
 
 - 12차: 390px 증빙 실측 화면 확인, 선택 패널 확대 링크/기존 원본 링크 분리, 12개 팀 구현 주제 바로가기 및 키보드/새로고침 검사 추가. 신규 관계도 실제 캡처 및 최신 누적 CI 완료 전 다음 기능 추가를 지양하고 검증에 집중한다.
+
+- 13차 사용자 화면 피드백 반영: 중복 30초 소개 제거, 홈 데스크톱 sticky 목차, hero 링크 세로 정렬, programmatic anchor instant 이동. 기존 08b544d0 QA 137 pass/1 fail (OneReport 320px 재클릭 위치); 최신 CI에서 수정 검증 필요. 관계도 캡처 시 고정 UI를 isolated figure에서만 숨기고 실제 앵커 가림 검사는 유지. Labbit #38 보호를 위해 ProjectQuickRead 임시 null 호환; 조율 후 제거. 새 기능 확대보다 최종 검증 우선.

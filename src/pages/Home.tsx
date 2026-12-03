@@ -8,7 +8,22 @@ const additionalProjects = projects.filter((project) => project.home.group === '
 export default function Home() {
   return (
     <div className="home-page">
-      <section className="hero">
+      <div className="home-reading-layout">
+        <aside className="home-toc">
+          <nav aria-label="포트폴리오 목차">
+            <h2>포트폴리오</h2>
+            <ol>
+              <li><Link to="/#intro">소개</Link></li>
+              <li><Link to="/#projects">대표 프로젝트</Link></li>
+              <li><Link to="/#additional-projects">서비스 구현 프로젝트</Link></li>
+              <li><Link to="/#experience">경력과 학력</Link></li>
+              <li><Link to="/#qualifications">보유 자격</Link></li>
+              <li><Link to="/#contact">연락처</Link></li>
+            </ol>
+          </nav>
+        </aside>
+        <div className="home-reading-content">
+      <section className="hero" id="intro">
         <div className="container hero-grid">
           <div>
             <span className="eyebrow">신입 클라우드 인프라 엔지니어</span>
@@ -22,9 +37,9 @@ export default function Home() {
                 Email
               </a>
               <a className="text-link" href="https://github.com/wkfkeha784-pixel" target="_blank" rel="noreferrer">
-                GitHub ↗
+                GitHub <span aria-hidden="true">↗</span>
               </a>
-              <a className="text-link" href="https://wkfkeha784-pixel.github.io/" target="_blank" rel="noreferrer">기술 블로그 ↗</a>
+              <a className="text-link" href="https://wkfkeha784-pixel.github.io/" target="_blank" rel="noreferrer">기술 블로그 <span aria-hidden="true">↗</span></a>
             </div>
           </div>
 
@@ -51,7 +66,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section additional-projects" aria-labelledby="additional-projects-title">
+      <section className="section additional-projects" id="additional-projects" aria-labelledby="additional-projects-title">
         <div className="container">
           <div className="section-heading compact">
             <h2 id="additional-projects-title">서비스 구현과 팀 시스템 통합 경험</h2>
@@ -99,7 +114,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section-muted" aria-labelledby="qualifications-title">
+      <section className="section section-muted" id="qualifications" aria-labelledby="qualifications-title">
         <div className="container home-info-grid">
           <div>
             <h2 id="qualifications-title">보유 자격</h2>
@@ -124,6 +139,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+        </div>
+      </div>
     </div>
   )
 }

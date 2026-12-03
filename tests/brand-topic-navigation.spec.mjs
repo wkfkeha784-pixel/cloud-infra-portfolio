@@ -12,6 +12,7 @@ for(const [slug,count] of [['durian',2],['bluebell',3],['onereport',2],['labbit'
     await last.press('Enter')
     await expect(page).toHaveURL(new RegExp('#'+id+'$'))
     await expect(page.locator('#'+id)).toBeFocused()
+    await expect.poll(()=>page.locator('#'+id+'-title').evaluate(el=>el.getBoundingClientRect().top>=document.querySelector('.site-header').getBoundingClientRect().bottom)).toBe(true)
     await page.reload()
     await expect(page.locator('#'+id)).toBeFocused()
     expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(2)
