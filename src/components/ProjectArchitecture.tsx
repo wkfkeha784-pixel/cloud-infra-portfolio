@@ -62,10 +62,10 @@ const views: Record<string, ArchitectureView> = {
     introduction: 'AWS 중앙 SaaS에서 수업과 실습 요청을 관리하고, 기관 Connector가 고객망 OpenStack의 학생별 실습 자원과 연결합니다.',
     lanes: [
       { environment: 'AWS 중앙 SaaS · 서비스 구성', layout: 'parallel', nodes: [
-        { title: 'React 웹', detail: '수업·Workspace·Terminal·File' },
+        { title: 'React 웹', detail: '수업·Workspace·Terminal·File·Live' },
         { title: 'Route 53 / WAF / ALB', detail: '서비스 진입·보호' },
-        { title: 'EKS · Go Backend', detail: 'API·WSS·작업 상태 관리' },
-        { title: 'RDS PostgreSQL', detail: '작업·서비스 데이터' },
+        { title: 'EKS · Istio · Go Backend', detail: 'L7 라우팅·API·WSS·작업 조율' },
+        { title: 'RDS / Valkey', detail: '영속 작업 상태 / 연결 소유권' },
       ] },
       { environment: '기관 고객망 · 실습환경', nodes: [
         { title: 'Connector', detail: '중앙 SaaS로 Outbound WSS 443 연결' },
@@ -73,7 +73,7 @@ const views: Record<string, ArchitectureView> = {
         { title: 'OpenStack 실습 VM', detail: '학생별 VM·Network·실습 접속' },
       ] },
     ],
-    supporting: ['기관 Connector의 Outbound WSS로 중앙 SaaS와 연결, OpenStack 인증정보는 고객망 내부에 보관', '서울 Primary / 오사카 Warm Standby · RDS 비동기 복제 · Helm / Argo CD 배포 관리'],
+    supporting: ['기관 Connector가 중앙 SaaS로 Outbound WSS 연결을 시작하고 명령·결과를 양방향으로 전달', 'OpenStack 인증정보는 고객망 내부에 보관 · Backend의 직접 OpenStack API 호출 없음', '사용자 진입: Route 53 → WAF 연계 ALB → Istio L7 분기 / 운영자 접근: Tailscale 사설 경로', '배포: Terraform · Helm · Argo CD / 관측: Prometheus · Alloy · Loki · Tempo · Grafana', '서울 Primary / 오사카 Warm Standby · RDS 비동기 복제 · 운영 승인 기반 DR'],
   },
 }
 

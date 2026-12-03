@@ -46,22 +46,46 @@ const stories: Record<string, Story> = {
     ],
   },
   labbit: {
-    intro: '팀은 교육기관이 학생별 가상 실습환경을 반복해서 준비하는 부담을 줄이기 위해 중앙 SaaS와 기관 내부 실행 환경을 분리했습니다.',
+    intro: '교육기관의 반복적인 VM 준비, 접속 안내, 실습 오류 복구 및 수업 종료 후 자원 정리 부담을 줄이기 위해 중앙 SaaS와 기관 내부 실행 환경을 분리했습니다. 기존 기관 OpenStack을 활용하며 별도 SSH 클라이언트 없이 브라우저에서 실습할 수 있는 서비스를 구축했습니다.',
     features: [
-      { title: '수업 및 실습 자원 관리', body: '중앙 SaaS에서 수업과 LabSpec, Provision·Reset·Cleanup 요청을 관리하고 기관 Connector를 통해 OpenStack 자원 생성·정리를 수행하는 구조입니다.' },
-      { title: '브라우저 실습 기능', body: 'Workspace에서 Terminal·File과 강사 Live/학생 읽기 전용 Live 기능을 연결합니다. HTTP/WSS API와 권한 경계를 사용하며 자원 상태에 맞춰 사용자 동작을 제어합니다.' },
-      { title: '기관망과 중앙 SaaS 연결', body: 'Connector가 Outbound WSS 443으로 연결하고 OpenStack 인증정보는 기관망 내부에 유지합니다. 중앙 제어와 학생별 VM 실행 환경을 분리합니다.' },
-      { title: '배포 및 리전 복구 설계', body: 'EKS와 Helm/Argo CD 기반으로 배포를 관리하고 서울 Primary·오사카 Warm Standby 및 RDS 비동기 복제 구조를 설계했습니다. 실제 시험과 복구 완료 여부는 아래 검증 기록을 기준으로 구분합니다.' },
+      { title: '기관 관리자·강사·학생의 이용 흐름', body: '기관 관리자는 Connector/Provider 연결과 OpenStack Image·Size 매핑을 관리합니다. 강사는 Class와 학생 목록을 확인하고 LabSpec으로 VM·Network를 정의해 학생별 환경을 생성합니다. 학생은 READY 상태를 확인하고 Workspace에 입장합니다.' },
+      { title: '실습환경 수명주기', body: 'Go Backend가 권한을 확인하고 Operation 상태 및 실행을 조율합니다. Provision으로 환경을 생성하고 Reset으로 초기화하며 Cleanup으로 자원을 정리합니다. 실제 OpenStack API 호출은 기관 Connector에서 수행합니다.' },
+      { title: '브라우저 Workspace', body: 'React 화면은 HTTP API와 WSS를 통해 Terminal 명령 실행, File Editor 및 강사 Live 출력을 연결합니다. 학생 Live는 읽기 전용입니다. 파일 저장에는 ETag·If-Match를 이용한 충돌 보호, 세션에는 인증·권한 및 재연결 상태 처리를 적용했습니다.' },
+      { title: '고객망 연결 및 스트리밍', body: '기관 Connector가 중앙 SaaS로 Outbound WSS 443 연결을 시작하고 명령과 결과를 양방향으로 전달합니다. OpenStack 인증정보는 기관망에 유지합니다. PTY Binary Frame과 heartbeat, 지수 backoff·jitter로 터미널 통신 및 재연결을 구성했습니다. SaaS 연동을 위한 고객망 인바운드 개방을 요구하지 않는 구조입니다.' },
+      { title: '다중 Backend Pod의 연결 소유권', body: '요청을 받은 Pod와 Connector 연결을 소유한 Pod가 다를 수 있어 Valkey의 휘발성 Owner Registry에서 연결 소유자를 조회하고 peer 전달로 요청을 중계합니다. PostgreSQL에는 Operation 상태와 실행 이력을 영속 저장하고 결과가 불명확하면 Reconciliation으로 정산합니다. Valkey는 실제 명령의 영속 저장소가 아니며 다중 Pod만으로 무중단을 보장하지 않습니다.' },
+      { title: '보안 경계와 설치 무결성', body: 'Connector 설치는 다운로드·SHA-256 체크섬 검증·비루트 실행·systemd 등록을 연결했습니다. Kubernetes NetworkPolicy는 Default Deny를 기반으로 필요한 통신을 허용하고 테넌트 및 Preview 환경의 내부 서비스 접근을 제한하도록 구성했습니다. WAF는 로그인/API 제한을 분리하고 정상 정적 리소스와 실습 WebSocket에 대한 오탐을 줄이는 정책을 적용했습니다.' },
+      { title: 'AWS 인프라와 FinOps', body: '서울 Multi-AZ EKS와 RDS PostgreSQL을 운영 기반으로, 오사카를 DR 환경으로 구성했습니다. Terraform은 Network → Cluster → Data 계층으로 분리하고 순차 생성·역순 정리를 표준화했습니다. S3 Gateway Endpoint로 관측 데이터와 State의 NAT 경유를 줄이고 AWS Budgets 및 Cost Anomaly Detection을 비용 관리에 활용했습니다.' },
+      { title: 'CI/CD와 GitOps', body: 'Gitleaks·Hadolint·Trivy 검사, 비루트 컨테이너 빌드 및 Health Smoke를 연결합니다. AWS OIDC를 이용한 ECR/GHCR 이미지 발행과 GitOps 환경별 태그 갱신으로 배포를 관리합니다. Argo CD App of Apps, 공용 Helm Chart, 환경별 Values, PreSync DB Migration으로 Local·서울·오사카 환경을 분리했습니다. 오사카의 실제 전환은 별도 승인 및 복구 조건을 따릅니다.' },
+      { title: '서비스 진입과 운영자 접근 분리', body: '사용자 트래픽은 Route 53, WAF가 연결된 ALB, Istio Gateway·VirtualService를 거쳐 Web/API/Connector/Preview 경로로 분기합니다. 운영자는 Tailscale 사설 접근 경로로 Argo CD와 Grafana를 사용하도록 구성했습니다.' },
+      { title: '메트릭·로그·Trace 통합 관측', body: 'Prometheus는 Backend 커스텀 메트릭과 Kubernetes 지표를 수집하고, Alloy는 Backend JSON 로그·Kubernetes 이벤트와 Trace를 Loki·Tempo로 전달합니다. Loki·Tempo는 S3를 저장 기반으로 사용하며 Grafana는 Loki/Tempo에 직접 조회합니다. trace_id를 통해 요청 로그와 Trace를 연결하고 RDS는 CloudWatch 지표를 활용합니다. Alertmanager와 Slack을 연결하고 대시보드·알림 규칙을 Git으로 관리했습니다.' },
+      { title: '배포·운영 문제 해결', body: '팀은 Istio Sidecar가 배치 Job 종료를 막는 문제와 PSA 권한 충돌을 Sidecar 비활성화 및 istio-cni 도입으로 해결했습니다. GitHub OIDC 인증 거부는 CloudTrail의 실제 claim과 IAM 신뢰 정책을 대조해 수정했고, Helm Values 배열 덮어쓰기로 사라진 Migration Job은 Values 통합과 PreSync Hook으로 보완했습니다. 관측에서는 FailedScheduling, 작업 실패 로그 공백 및 클러스터 재생성 후 관측 구성 누락을 조사했습니다.' },
+      { title: '서울–오사카 DR과 안전 제어', body: '서울 Primary의 RDS Writer에서 오사카 Read Replica로 비동기 복제하는 Warm Standby 구조를 설계했습니다. 전환 시 기존 Writer의 쓰기 격리, 신규 Worker 작업 차단·정산, 복구 조건 검증 및 운영자 승인을 거쳐 트래픽을 변경하는 방식입니다. 복구 범위는 중앙 SaaS·DB·연결이며 기관 OpenStack의 학생 VM을 리전 간 이동하는 것이 아닙니다. 공식 통합 RTO/RPO는 미측정·미검증입니다.' },
     ],
-    flows: [{ title: '실습 요청 및 실행 흐름', nodes: ['수업 / LabSpec', '중앙 API·작업 상태 관리', 'Connector (Outbound WSS)', 'OpenStack API', '학생별 VM / Workspace'], description: '사용자 요청을 중앙에서 관리하고 기관 내부에서 실제 실습 자원을 실행하는 구성입니다.' }],
+    flows: [
+      { title: '사용자별 서비스 이용 흐름', nodes: ['기관 관리자 / Connector·Provider', 'Image·Size 매핑', '강사 / Class·LabSpec', 'Provision / 학생별 VM·Network', '학생 / READY Workspace', 'Terminal·File·Live / Reset·Cleanup'], description: '관리자 연결 설정부터 강사의 실습 정의, 학생별 자원 생성, 브라우저 실습 및 정리까지 이어지는 서비스 흐름입니다.' },
+      { title: 'Connector 연결과 작업 전달', nodes: ['API 요청 / Backend Pod A', 'Valkey Owner 조회', 'peer 전달 / Owner Pod B', '기관 Connector / Outbound WSS', 'OpenStack API 또는 실습 VM', 'PostgreSQL Operation 상태 기록'], description: 'Valkey 연결 소유권과 PostgreSQL 영속 작업 상태를 분리한 논리적 흐름입니다. 작업 상태 기록은 전 과정에 걸쳐 이루어집니다.' },
+      { title: 'CI/CD와 환경별 배포', nodes: ['App PR / main', 'Security Scan / Build / Smoke', 'OIDC / ECR·GHCR', 'GitOps 환경별 Values', 'Argo CD / Helm / PreSync', 'Local·서울·오사카 배포 관리'], description: '이미지 검증과 환경 선언을 연결합니다. DR 환경의 실제 활성화와 운영 배포 여부는 개별 검증 기록을 기준으로 판단합니다.' },
+      { title: '관측 경로', nodes: ['Backend / Kubernetes', 'Prometheus / Alloy', 'Prometheus · Loki · Tempo', 'Loki·Tempo / S3 저장', 'Grafana / CloudWatch 조회', 'Alertmanager / Slack'], description: '메트릭·로그·Trace의 수집 및 조회 경로를 요약한 구성입니다. Grafana는 S3를 직접 조회하지 않으며 알림은 Prometheus 규칙을 기반으로 전달됩니다.' },
+      { title: 'DR 전환 설계 흐름', nodes: ['서울 장애 판단', '기존 Writer·Worker 격리', '오사카 복구 / Replica 승격', '서비스·DB·연결 확인', '운영 승인 / DNS 전환', '작업 재개'], description: '안전 조건을 통과한다는 가정의 설계 순서이며 무인 자동 전환이나 통합 RTO/RPO 달성을 뜻하지 않습니다.' },
+    ],
   },
 }
+const labbitRoles = [
+  { title: 'PM · Architecture · Backend (팀장)', body: '요구사항·설계·Go API/DB/Worker 및 통합 검증 조율' },
+  { title: 'Frontend · DR Delivery (본인)', body: 'React UI/UX·브라우저 검증·오사카 DR Delivery' },
+  { title: 'Connector · OpenStack', body: 'Provider·VM 생성·접속·오사카 Infra/Data 복구' },
+  { title: 'Connector · Security', body: 'Control/Enrollment·NetworkPolicy·보안 검증' },
+  { title: 'Cloud Infrastructure · FinOps', body: 'AWS/Terraform·DB 기반·비용 및 자원 정리' },
+  { title: 'DevOps · GitOps', body: 'Kubernetes/Helm/Argo CD·배포 자동화' },
+  { title: 'Observability · Performance', body: 'Prometheus/Grafana·로그·Trace·Alerting·성능 측정' },
+]
 export default function ProjectImplementation({ slug }: { slug: string }) {
   const story = stories[slug]
   if (!story) return null
   return <div className="team-implementation" aria-label="팀 구현 내용">
     <h3>주요 기능과 구현 방식</h3>
     <p>{story.intro}</p>
+    {slug === "labbit" && <div className="team-role-breakdown"><h3>팀 역할 분담</h3><dl className="implementation-features">{labbitRoles.map(role => <div key={role.title}><dt>{role.title}</dt><dd>{role.body}</dd></div>)}</dl></div>}
     <dl className="implementation-features">
       {story.features.map(feature => <div key={feature.title}><dt>{feature.title}</dt><dd>{feature.body}</dd></div>)}
     </dl>

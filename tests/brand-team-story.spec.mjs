@@ -34,3 +34,13 @@ test('OneReport distinguishes actual AWS PoC from KT G-Cloud proposal', async ({
   for(const term of ['Managed KS','AI Foundry','Blue-Green','Idempotency-Key','설계 구상','검증 결과가 아닙니다']) await expect(proposal).toContainText(term)
   await expect(page.locator('.onereport-scope-table')).toBeVisible()
 })
+
+test('Labbit explains whole-team service, ownership, deployment, observability and DR boundaries', async ({page}) => {
+  await page.goto('/projects/labbit')
+  const story=page.locator('.team-implementation')
+  for(const term of ['Image·Size 매핑','Valkey','Reconciliation','SHA-256','Cost Anomaly Detection','PreSync','Tailscale','Loki','Tempo','CloudTrail','Warm Standby','공식 통합 RTO/RPO는 미측정·미검증']) await expect(story).toContainText(term)
+  await expect(page.locator('.team-role-breakdown dt')).toHaveCount(7)
+  await expect(page.locator('.team-role-breakdown')).toContainText('Frontend · DR Delivery (본인)')
+  await expect(page.locator('#dr')).toContainText('공식 통합 RTO/RPO는 미측정·미검증')
+  await expect(page.locator('#flow .story-architecture-node')).toHaveCount(7)
+})

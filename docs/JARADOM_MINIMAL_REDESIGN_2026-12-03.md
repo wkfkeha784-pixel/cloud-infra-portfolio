@@ -58,3 +58,9 @@
 - Drive 원본 [kt cloud 해커톤] 사업 제안서-삼성라이온즈(2팀).pdf 14쪽 전체와 OneReport_실행방법.md 열람. p2의 8인 역할표(팀원 실명 제외), p3–6 Incident 단위 운영 목적, p7 AWS 고가용성 그림과 p9–12 KT G-Cloud 설계 및 자동화 계획, p13 예상 효과를 확인. 실제 공개 기준 projects.ts의 EC2/Nginx/FastAPI/RDS/S3 PoC 및 PR #9/#14/#27, Smoke 검증을 우선하여 구현 사실을 기술. p7의 CloudFront/ALB/ASG/RDS Standby와 p9–12의 Managed KS/AI Foundry/Blue-Green 등을 실제 검증된 성과로 바꾸지 않는다. KT G-Cloud 제안은 별도 구상 섹션에 표시. p13 예측 그래프는 실측 결과가 아니므로 공개 성과에 미사용. 실행 가이드의 로컬 설정값·개인 경로·인증정보는 공개하지 않는다. 실제 팀 저장소 링크 비공개 유지. 역할표 및 제안/실제 범위 테스트 추가.
 - 이전 HEAD aa5f9ce9046137de2a3d00b1977d60bed1c2903e Web CI 47127035793 success, Browser QA 47127035755 in_progress(직전 조회). 그 이전 789c6896 Browser QA 47126084478 cancelled. 취소는 PASS 아님. 최신 누적 HEAD 재검증 필요.
 - 다음 기준: Labbit 발표 PDF 전체(OneReport 부록 제외/별도 분류), 시연영상·기존 검증 자료 및 PR #38 변경 범위 대조. PR #38이 수정 중인 파일을 임의로 변경하지 않는다. 이미지 패널 경계 및 캡션 정합성은 실제 캡처로 확인한다. 새 기능을 무한 추가하지 않고 완료 게이트에 따라 마감한다.
+
+## 10차: Labbit 발표 원본 대조 및 전체 팀 기술 사례 보완
+- Drive 수료 백업의 Labbit_발표자료.pdf는 실제 32쪽이며 p1–32 전부 페이지 이미지·텍스트로 확인했다. p31 시연 목차와 p32 THANK YOU까지 Labbit이며 이 PDF에는 OneReport 부록 없음. Canva 과거 43장과 동일 페이지 수로 가정하지 않는다.
+- p2–9 서비스 목적, 7인 역할(실명 제외), 협업·기관 관리자/강사/학생·Workspace; p10–13 중앙/기관망, Multi-AZ/DR, IaC/FinOps, WAF; p14–19 수명주기·Owner Registry/peer/Reconciliation·WSS/PTY·Connector 설치·NetworkPolicy; p20–23 보안 CI/GitOps·Public/Private Ops·팀 배포 장애 사례; p24–27 Observability; p28–30 Warm Standby·복구 안전 제어를 공통 구현 설명에 반영. 기존 #38 변경 경로는 건드리지 않음. 기존 architecture node 7개 유지, 신규 기능/역할/DR 경계 테스트 추가.
+- p29 RTO 25분10초는 반자동 시나리오 산정, RPO 41초는 관측된 복제 지연 최저(41~221초); 공식 통합 RTO/RPO 미측정·미검증 유지. p27 10 VU p95 약16ms/동시 Terminal 10개 3분 등의 팀 측정은 발표자료에 있으나 원본 시험 증빙 대조 전 새 성과로 추가하지 않음. p17–19의 절대적 보안·무지연·설치시간 단축 주장 및 p20 무중단 주장 역시 그대로 옮기지 않음. 공개용 문장은 설계/구현 범위로 제한하고 개인 성과와 구분. 팀원 실명·내부 IP·계정·비밀정보/원본 슬라이드 이미지 게시 없음.
+- 4개 발표 원본 대조 및 콘텐츠 초안 반영 완료. 남은 일: 실제 렌더에서 잘린 패널 확인, 양 테마 전체 스크롤·정보 구조(특히 늘어난 Labbit 본문) 시각 QA, 시험 수치·기여·캡션과 실제 기록 대조. 영상/작업일지 추가 원본 확인은 필요한 증빙에 한정한다. 최신 CI 결과 확인 전 운영 병합 금지.
