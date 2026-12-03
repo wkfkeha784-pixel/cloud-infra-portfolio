@@ -1,13 +1,14 @@
 // Presentation metadata. The canonical project and evidence objects stay intact.
 export const bluebellReading = {
-  headline: '장애 복구·모니터링 웹 API 운영환경',
+  headline: '방명록 웹 서비스 기반 하이브리드 인프라 구축',
+  serviceSummary: 'AWS의 Web·WAS와 온프레미스 MariaDB를 연결해 방명록 서비스를 운영하고, 인스턴스 교체 이후 서비스 복구와 모니터링 정상화를 검증한 프로젝트입니다.',
   sections: [
     { id: 'overview', number: '01', label: '프로젝트·담당 역할', title: '프로젝트와 담당 역할' },
     { id: 'architecture', number: '02', label: '하이브리드 요청 구조', title: 'AWS와 Local DB를 연결한 요청 구조' },
     { id: 'web-was', number: '03', label: 'Web–WAS 구축·검증', title: 'Web–WAS 구축과 통합 검증' },
     { id: 'recovery', number: '04', label: '인스턴스 교체·복구', title: '인스턴스 교체 후 서비스 정상화' },
     { id: 'monitoring', number: '05', label: '관측·알림 복원', title: '복구 이후 관측과 알림의 연속성' },
-    { id: 'closing', number: '06', label: '복구 기준·후속 과제', title: '복구 완료 기준과 다음 과제' },
+    { id: 'closing', number: '06', label: '복구 기준·회고', title: '복구 완료 기준과 회고' },
   ],
   highlights: [
     { scope: 'MY', result: 'Web·WAS 2/2', context: '서비스·Target Group·API 응답 통합 검증' },

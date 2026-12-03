@@ -1,3 +1,5 @@
+import { EvidenceImage, EvidenceImageLink } from './EvidenceImage'
+
 type Props = {
   src: string
   alt: string
@@ -8,8 +10,8 @@ type Props = {
 export default function VideoStill({ src, alt, caption, compact = false }: Props) {
   return (
     <figure className={`project-video-figure${compact ? ' project-video-figure-compact' : ''}`}>
-      <img src={src} alt={alt} loading="lazy" decoding="async" />
-      <figcaption>{caption}</figcaption>
+      <EvidenceImage src={src} alt={alt} lazy />
+      <figcaption>{caption}<EvidenceImageLink src={src} alt={alt} /></figcaption>
     </figure>
   )
 }

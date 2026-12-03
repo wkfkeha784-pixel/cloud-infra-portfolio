@@ -1,4 +1,3 @@
-import ProjectQuickRead from '../components/ProjectQuickRead'
 import ProjectArchitecture from '../components/ProjectArchitecture'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
@@ -55,8 +54,6 @@ export default function OneReportDetail({ project }: { project: Project }) {
         </div>
       </section>
 
-      <ProjectQuickRead project={project} />
-
       <div className="container bluebell-layout">
         <aside className="bluebell-toc"><nav aria-label="OneReport 사례 목차"><h2>읽을 내용</h2><ol>{onereportReading.sections.map((section) => (
           <li key={section.id}><Link to={`#${section.id}`}><span aria-hidden="true">{section.number}</span>{section.label}</Link></li>
@@ -68,6 +65,15 @@ export default function OneReportDetail({ project }: { project: Project }) {
             <ProjectMetadata project={project} />
             <div className="bluebell-subheading"><h3>프로젝트에서 맡은 일</h3></div>
             <ul className="check-list bluebell-contributions">{project.myContributions.map((item) => <li key={item}>{item}</li>)}</ul>
+            <div className="team-role-breakdown">
+              <h3>팀 역할 분담</h3>
+              <dl className="implementation-features">
+                <div><dt>PM · 2명</dt><dd>기획·일정·발표 총괄</dd></div>
+                <div><dt>DevOps · 2명</dt><dd>인프라·배포 자동화</dd></div>
+                <div><dt>Backend · 2명 (본인 포함)</dt><dd>API·DB·핵심 로직 공동 구현</dd></div>
+                <div><dt>Frontend · 2명</dt><dd>화면 및 사용자 경험 구현</dd></div>
+              </dl>
+            </div>
             <div className="tags" aria-label="OneReport 기술 스택">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
           </ReadingSection>
 
@@ -97,6 +103,22 @@ export default function OneReportDetail({ project }: { project: Project }) {
           </ReadingSection>
 
           <ReadingSection section={boundary}>
+            <div className="onereport-proposal" aria-label="사업 제안 아키텍처">
+              <h3>사업 제안 아키텍처 (설계 구상)</h3>
+              <p>팀의 사업 제안서는 실제 AWS PoC와 별도로 KT G-Cloud 기반의 확장 구조를 제시했습니다. 아래 구성은 도입을 가정한 설계이며 배포·부하·장애복구 검증 결과가 아닙니다.</p>
+              <dl className="implementation-features">
+                <div><dt>시민 및 기관의 접속 경계 분리</dt><dd>시민은 Public Access Zone의 WAF·Load Balancer·Public Ingress, 기관 담당자는 VPN·Private Load Balancer·Private Ingress를 이용하는 구상입니다.</dd></div>
+                <div><dt>Managed KS와 데이터 계층</dt><dd>React 시민 화면·기관/관리자 Console과 FastAPI를 Kubernetes에 배치하고 PostgreSQL DBaaS, Object Storage, Cache를 연결하는 구조를 제안했습니다.</dd></div>
+                <div><dt>AI 분석 서비스 분리</dt><dd>AI Foundry의 LLM·RAG·Vector DB·Guardrail·PII 기능을 활용하고 핵심 신고 트랜잭션과 AI 분석을 분리하는 방향을 제안했습니다. 실제 PoC 분석은 규칙 기반입니다.</dd></div>
+                <div><dt>인프라·배포 자동화</dt><dd>Terraform, GitHub Actions, KCR 이미지 스캔, GitOps, Blue-Green 배포와 HPA·Cluster Autoscaler를 활용하는 운영 계획을 제시했습니다.</dd></div>
+                <div><dt>재난 시 서비스 연속성</dt><dd>신고 폭주와 통신 불안에 대비한 분산·확장, Idempotency-Key, Shared Event Broker, SSE 재연결·REST 재동기화, 백업·복구·모니터링을 설계 시나리오로 제시했습니다.</dd></div>
+              </dl>
+              <figure className="implementation-flow">
+                <h3>제안한 릴리스 흐름</h3>
+                <ol>{['PR / Merge','Test / Build','KCR / CVE Scan','Green Deploy','검증 / 승인 / 전환','Monitoring / Rollback'].map((node,i)=><li key={node}><span className="flow-step-number" aria-hidden="true">{String(i+1).padStart(2,'0')}</span><span>{node}</span></li>)}</ol>
+                <figcaption>사업 제안의 자동화 계획입니다. 실제 배포 성과와 구분합니다.</figcaption>
+              </figure>
+            </div>
             <div className="onereport-scope-table"><h3>구현 범위와 확장 구상</h3><table>
               <caption>구현한 PoC와 사업 제안의 비교</caption>
               <thead><tr><th scope="col">영역</th><th scope="col">실제 구현·검증</th><th scope="col">제안·확장 구상</th></tr></thead>

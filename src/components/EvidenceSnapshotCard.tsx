@@ -1,3 +1,4 @@
+import { EvidenceImage, EvidenceImageLink } from './EvidenceImage'
 import Badge from './Badge'
 import type { EvidenceSnapshot } from '../data/projects'
 
@@ -10,8 +11,8 @@ export default function EvidenceSnapshotCard({ item }: { item: EvidenceSnapshot 
       </div>
       {item.image && (
         <figure className="evidence-snapshot-figure">
-          <img src={item.image} alt={item.imageAlt ?? item.title} />
-          {item.imageCaption && <figcaption>{item.imageCaption}</figcaption>}
+          <EvidenceImage src={item.image} alt={item.imageAlt ?? item.title} />
+          <figcaption>{item.imageCaption}<EvidenceImageLink src={item.image} alt={item.imageAlt ?? item.title} /></figcaption>
         </figure>
       )}
       <h3>{item.title}</h3>

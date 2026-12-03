@@ -30,8 +30,8 @@ function RouteScrollBehavior() {
     if (!target) return
 
     const frame = requestAnimationFrame(() => {
-      if (hash) target.scrollIntoView({ block: 'start' })
-      else window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+      if (hash) target.scrollIntoView({ block: 'start', behavior: 'instant' })
+      else window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
 
       // Keep keyboard reading at the destination without adding a tab stop.
       if (!target.hasAttribute('tabindex')) target.tabIndex = -1
@@ -66,7 +66,7 @@ function RouteScrollBehavior() {
       event.preventDefault()
       event.stopPropagation()
       requestAnimationFrame(() => {
-        target.scrollIntoView({ block: 'start' })
+        target.scrollIntoView({ block: 'start', behavior: 'instant' })
         if (!target.hasAttribute('tabindex')) target.tabIndex = -1
         target.focus({ preventScroll: true })
       })

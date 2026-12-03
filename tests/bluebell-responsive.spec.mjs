@@ -15,7 +15,9 @@ for (const width of [1440, 768, 390, 320]) {
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(/\/projects\/bluebell$/)
     await expect(page.locator('main h1')).toBeFocused()
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('장애 복구·모니터링 웹 API 운영환경')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('방명록 웹 서비스 기반 하이브리드 인프라 구축')
+    await expect(page.locator('.project-detail-summary')).toContainText('방명록 서비스를 운영하고')
+    await expect(page.locator('.project-detail-summary')).toContainText('서비스 복구와 모니터링 정상화')
     await page.evaluate(() => document.fonts.ready)
 
     const toc = page.getByRole('navigation', { name: 'Bluebell 사례 목차' })
