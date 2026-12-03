@@ -25,3 +25,12 @@ test('Bluebell covers the team presentation without overstating final validation
   await expect(page.locator('.team-role-breakdown')).toContainText('본인')
   await expect(page.locator('#recovery')).toContainText('EventBridge 규칙 2개를 끄고')
 })
+
+test('OneReport distinguishes actual AWS PoC from KT G-Cloud proposal', async ({page}) => {
+  await page.goto('/projects/onereport')
+  await expect(page.locator('.team-implementation').first()).toContainText('실제 분석은 규칙 기반')
+  await expect(page.locator('.team-role-breakdown dt')).toHaveCount(4)
+  const proposal=page.locator('.onereport-proposal')
+  for(const term of ['Managed KS','AI Foundry','Blue-Green','Idempotency-Key','설계 구상','검증 결과가 아닙니다']) await expect(proposal).toContainText(term)
+  await expect(page.locator('.onereport-scope-table')).toBeVisible()
+})

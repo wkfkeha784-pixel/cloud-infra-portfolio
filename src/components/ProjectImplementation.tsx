@@ -34,13 +34,16 @@ const stories: Record<string, Story> = {
     ],
   },
   onereport: {
-    intro: '팀은 복합사고 신고와 기관별 대응 정보를 한 서비스에서 연결하는 PoC를 구현했습니다.',
+    intro: '복합사고에서 여러 기관의 배정·대응 상태·추가 지원·처리 이력을 하나의 Incident로 관리하는 것이 팀의 제안이었습니다. 해커톤에서는 이 업무 흐름을 AWS PoC로 구현하고 신고부터 기관 대응까지 연결했습니다.',
     features: [
-      { title: '신고·사건·기관 연결', body: 'Report와 Incident 데이터를 연결하고 규칙 기반 유형·위험도 추천과 기관 배정 흐름을 구성했습니다. 실제 공공기관 신고 시스템과 연동한 것은 아닙니다.' },
-      { title: '진행 상태와 이력', body: 'Timeline REST API와 SSE를 이용해 상태 및 처리 이력 전달을 구현했습니다.' },
-      { title: 'AWS PoC 배포', body: 'Route 53, EC2/Nginx, FastAPI, RDS 및 S3를 연결해 서비스 API와 데이터·첨부 저장을 구성했습니다.' },
+      { title: '신고와 공동대응 모델', body: 'Report는 접수한 신고 정보를, Incident는 대응할 사건의 상태를 관리합니다. 사고 유형을 바탕으로 대응기관을 배정하고 기관별 처리 상태와 Timeline을 연결했습니다.' },
+      { title: '규칙 기반 분석과 수동 선택', body: '신고 설명에서 사고 유형과 위험도를 추천하고 기존 기관 Routing으로 연결했습니다. 분석 실패나 미분류 시 수동 선택으로 돌아가도록 구현했습니다. 실제 분석은 규칙 기반이며 LLM 분석 또는 실제 공공기관 연계는 아닙니다.' },
+      { title: '실시간 상태와 API 계약', body: 'Timeline REST API로 처리 이력을 조회하고 SSE로 진행 상황을 전달합니다. REST 응답 계약과 Frontend의 기대 형식을 일치시키며 상태 전이와 DB Migration을 검증했습니다.' },
+      { title: '실제 AWS PoC', body: 'Route 53, EC2/Nginx, FastAPI, RDS PostgreSQL, S3를 연결해 서비스 API·업무 데이터·첨부 저장을 구성했습니다. 배포 정상화 이후 HTTPS, 인증, 분석, 기관 배정, 저장, Timeline 및 관리자 흐름의 Smoke Test를 수행했습니다.' },
     ],
-    flows: [{ title: '공동대응 처리 흐름', nodes: ['신고 접수', '규칙 기반 분석', '기관 배정', 'Incident 상태 관리', 'Timeline / SSE'], description: '실제 구현 범위인 PoC의 서비스 처리 흐름입니다.' }],
+    flows: [
+      { title: '공동대응 처리 흐름 (구현)', nodes: ['신고 접수 / Report', '규칙 기반 분석 / 수동 선택', 'Category 기반 기관 배정', 'Incident / 기관 상태 관리', 'Timeline REST / SSE'], description: '실제 구현 범위인 PoC의 서비스 처리 흐름입니다.' },
+    ],
   },
   labbit: {
     intro: '팀은 교육기관이 학생별 가상 실습환경을 반복해서 준비하는 부담을 줄이기 위해 중앙 SaaS와 기관 내부 실행 환경을 분리했습니다.',

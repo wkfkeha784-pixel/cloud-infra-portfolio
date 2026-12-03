@@ -53,3 +53,8 @@
 ## 8차: Bluebell 발표자료 대조 및 웹/PDF 역할 분리
 - 사용자 방향 확인: 제출용 요약 PDF/기존 개인 성과 중심 문서는 유지하고, 웹은 첫 화면 핵심 요약+개인 담당 역할, 상세 페이지 팀 서비스·아키텍처·기능·검증의 계층형 기술 사례집으로 구성한다. PPT 전체 복제나 팀 성과의 개인 귀속은 피한다.
 - Drive Bluebell_final_presentation.pdf 22쪽 전체 열람. p2,5–6 네트워크(2AZ/Public ALB/Internal NLB/Private WAS/Bastion/NAT/Local DB), p7 역할 분담(팀원 실명 미공개), p8–10 구축·배포, p11–13 장애복구, p14–15 3노드 DB/Proxy 및 Cron/S3 백업, p16–18 관측·알림, p19–20 검증 범위와 제한을 공개 웹 설명에 반영. p14의 본문 비동기 복제 vs 그림 Galera 동기 복제(wsrep) 상충으로 복제 모드 단정 보류. p12/19 Enabled 감지 주장과 기존 최종 통제 시험의 Rule Disabled 기록은 구분하며 최종 E2E의 무인 복구를 주장하지 않는다. DB 무중단/비용 절감 수치/복구 SLA를 검증된 성과로 기재하지 않음. 기존 원본/개인 상세 검증/URL 보존. 팀 역할 5개 및 추가 기능 회귀 검사 작성. OneReport/Labbit 발표자료 전체 대조 별도.
+
+## 9차: OneReport 제안서 대조 및 인수인계 기준
+- Drive 원본 [kt cloud 해커톤] 사업 제안서-삼성라이온즈(2팀).pdf 14쪽 전체와 OneReport_실행방법.md 열람. p2의 8인 역할표(팀원 실명 제외), p3–6 Incident 단위 운영 목적, p7 AWS 고가용성 그림과 p9–12 KT G-Cloud 설계 및 자동화 계획, p13 예상 효과를 확인. 실제 공개 기준 projects.ts의 EC2/Nginx/FastAPI/RDS/S3 PoC 및 PR #9/#14/#27, Smoke 검증을 우선하여 구현 사실을 기술. p7의 CloudFront/ALB/ASG/RDS Standby와 p9–12의 Managed KS/AI Foundry/Blue-Green 등을 실제 검증된 성과로 바꾸지 않는다. KT G-Cloud 제안은 별도 구상 섹션에 표시. p13 예측 그래프는 실측 결과가 아니므로 공개 성과에 미사용. 실행 가이드의 로컬 설정값·개인 경로·인증정보는 공개하지 않는다. 실제 팀 저장소 링크 비공개 유지. 역할표 및 제안/실제 범위 테스트 추가.
+- 이전 HEAD aa5f9ce9046137de2a3d00b1977d60bed1c2903e Web CI 47127035793 success, Browser QA 47127035755 in_progress(직전 조회). 그 이전 789c6896 Browser QA 47126084478 cancelled. 취소는 PASS 아님. 최신 누적 HEAD 재검증 필요.
+- 다음 기준: Labbit 발표 PDF 전체(OneReport 부록 제외/별도 분류), 시연영상·기존 검증 자료 및 PR #38 변경 범위 대조. PR #38이 수정 중인 파일을 임의로 변경하지 않는다. 이미지 패널 경계 및 캡션 정합성은 실제 캡처로 확인한다. 새 기능을 무한 추가하지 않고 완료 게이트에 따라 마감한다.
