@@ -17,6 +17,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         </div>
         <h3 id={titleId}>{presentation.headline}</h3>
         <p className="project-subtitle">{presentation.service}</p>
+        <p className="project-architecture-summary">{project.subtitle}</p>
         <div className="tags" aria-label={`${project.name} 핵심 기술`}>
           {project.tags.slice(0, 5).map((tag) => <span key={tag}>{tag}</span>)}
         </div>

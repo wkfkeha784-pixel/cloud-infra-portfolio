@@ -31,3 +31,8 @@
 - 나머지 Durian/OneReport/Labbit도 기존 프로젝트 정의로부터 서비스 목적을 짧게 제시한다. 30초 소개의 주요 결과에는 제목 반복 대신 기존 home.results의 첫 성과를 표시한다. 홈/상세 서비스 소개 테스트를 추가한다.
 - Labbit 동시 PR #38이 projects.ts와 portfolio.spec.mjs를 변경하므로 이번에는 별도 읽기용 projectPresentation.ts로 표현만 분리했다. #38 정리 후 중복 Bluebell 제목을 기준 데이터에 통합할 후보로 기록한다.
 - 이전 테마 Web CI 성공, Browser QA는 새 증분 작성 직전 진행 중이었다. 최신 HEAD 재검증 전 운영 반영하지 않는다.
+
+## 5차: 회귀 실패 수정 및 전체 다크모드 검토 준비
+- HEAD 0b6c40369ebaf4ddc834222369a8e7c417f10bbe: Web CI 47115810139 success, Vercel success, Browser QA 47115810081 failure(102 passed, 2 failed). 실패는 PC/모바일 홈 기존 테스트의 Bluebell 기술 구성 문구 누락. 로그에서 정확한 원인 확인. 기존 테스트를 약화하지 않고 서비스 설명 다음 줄에 모든 프로젝트의 원래 기술 구성을 표시한다. Labbit #38과 겹치는 projects.ts/portfolio.spec.mjs는 수정하지 않는다.
+- 다크모드 기존 제목 대비·이미지 필터·overflow 검사를 유지하고 모든 프로젝트의 이미지 로드, PC/390px full-page 스크린샷, 일반 텍스트 대비 진단 JSON을 추가한다. 4.5 미만은 검토 후보로 보고하며 반투명/그라데이션은 별도 판독한다. 진단은 WCAG 인증이나 전수 검증이 아니다. 새 CI 결과를 확인하기 전 운영 반영하지 않는다.
+- 포트폴리오용 1200×630 OG PNG 원본을 제작·시각 검사하고 기존 Drive 브랜드 폴더에 저장: https://drive.google.com/file/d/1p_wBfl15aigxXinpTvNQTCfB9CPpC8xZ/view . 원본 SHA-256 97fe6313700f8e08f77c7f61047c22686bdf34f9906de038e9e171b890435585. 웹 저장소로 바이너리 전송 무결성 확인을 완료하지 못했으므로 기존 OG와 메타데이터 유지. 재시도할 때 검증된 원본을 사용한다.

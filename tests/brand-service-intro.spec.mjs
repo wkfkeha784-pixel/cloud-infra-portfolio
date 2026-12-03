@@ -15,6 +15,8 @@ test('home and detail introductions explain the service before the technical res
     await expect(card.locator('.project-results li').first()).toBeVisible()
   }
   await expect(page.locator('#project-bluebell-title')).toHaveText('방명록 웹 서비스 기반 하이브리드 인프라 구축')
+  await expect(page.locator('article[aria-labelledby="project-bluebell-title"] .project-architecture-summary')).toHaveText('AWS Web/WAS와 Local DB를 연결한 하이브리드 3-Tier 구성')
+  await expect(page.locator('.project-card .project-architecture-summary')).toHaveCount(4)
   for (const [slug, description] of cases) {
     await page.goto('/projects/'+slug)
     const quick = page.locator('.project-quick-read')
