@@ -52,7 +52,7 @@ export default function DurianDetail({ project }: { project: Project }) {
     <div className="durian-detail">
       <section className="project-hero durian-hero">
         <div className="container">
-          <Link className="back-link" to="/#projects">← 대표 프로젝트</Link>
+          <Link className="back-link" to="/#projects">← Selected Projects</Link>
           <span className="eyebrow">PROJECT {project.order} · KUBERNETES OPERATIONS</span>
           <h1>
             <span className="durian-project-name">{project.name}</span>{' '}

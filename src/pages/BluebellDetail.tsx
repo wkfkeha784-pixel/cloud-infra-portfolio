@@ -48,7 +48,7 @@ function EvidenceCase({ item, title, problem, action, children }: {
       </div>
       {item.image && (
         <figure className="evidence-snapshot-figure bluebell-evidence-figure">
-          <EvidenceImage src={item.image} alt={item.imageAlt ?? item.title} />
+          <EvidenceImage src={item.image} alt={item.image.endsWith("bluebell-monitoring.webp") ? "Bluebell 시연 당시 Grafana CPU 및 메모리 관측 패널" : item.imageAlt ?? item.title} />
           <figcaption>{item.image.endsWith("bluebell-monitoring.webp") ? "시연 당시 Grafana CPU·메모리 관측 패널. 교체 노드 복구 시험의 직접 증빙과는 구분합니다." : item.imageCaption}<EvidenceImageLink src={item.image} alt={item.imageAlt ?? item.title} /></figcaption>
         </figure>
       )}
@@ -64,7 +64,7 @@ export default function BluebellDetail({ project }: { project: Project }) {
     <div className="bluebell-detail">
       <section className="project-hero bluebell-hero">
         <div className="container">
-          <Link className="back-link" to="/#projects">← 대표 프로젝트</Link>
+          <Link className="back-link" to="/#projects">← Selected Projects</Link>
           <span className="eyebrow">PROJECT {project.order} · CLOUD INFRASTRUCTURE</span>
           <h1><span className="bluebell-project-name">{project.name}</span>{' '}<span className="bluebell-headline">{bluebellReading.headline}</span></h1>
           <p className="bluebell-subtitle">{project.subtitle}</p>
