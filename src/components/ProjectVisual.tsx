@@ -40,10 +40,10 @@ const diagrams: Record<string, Diagram> = {
   observation: {
     title: '관측 신호별 수집·저장·조회',
     tracks: [
-      { label: 'Metrics', nodes: [{title:'Backend / K8s'},{title:'Prometheus'},{title:'Grafana'}], links:['수집','지표 조회'] },
-      { label: 'Logs', nodes: [{title:'JSON 로그 / 이벤트'},{title:'Alloy'},{title:'Loki',detail:'S3 저장'},{title:'Grafana'}], links:['수집','전달','LogQL 조회'] },
-      { label: 'Trace', nodes: [{title:'Backend Trace'},{title:'Alloy'},{title:'Tempo',detail:'S3 저장'},{title:'Grafana'}], links:['수집','전달','Trace 조회'] },
-      { label: 'DB / 알림', nodes: [{title:'RDS'},{title:'CloudWatch'},{title:'Grafana'}], links:['지표','조회'] },
+      { label: 'Metrics', nodes: [{title:'Backend / K8s'},{title:'Prometheus'},{title:'Grafana'}], links:['수집','지표 제공'] },
+      { label: 'Logs', nodes: [{title:'JSON 로그 / 이벤트'},{title:'Alloy'},{title:'Loki',detail:'S3 저장'},{title:'Grafana'}], links:['수집','전달','LogQL 결과'] },
+      { label: 'Trace', nodes: [{title:'Backend Trace'},{title:'Alloy'},{title:'Tempo',detail:'S3 저장'},{title:'Grafana'}], links:['수집','전달','Trace 결과'] },
+      { label: 'DB 지표', nodes: [{title:'RDS'},{title:'CloudWatch'},{title:'Grafana'}], links:['지표','지표 제공'] },
       { label: '알림', nodes: [{title:'Prometheus 규칙'},{title:'Alertmanager'},{title:'Slack'}], links:['이상 감지','전송'] },
     ],
     caption: '로그와 Trace는 각 저장 서비스에서 조회하며 Grafana가 S3에 직접 질의하는 구조가 아닙니다. trace_id를 이용해 로그와 Trace를 연결합니다.',
