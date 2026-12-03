@@ -46,6 +46,7 @@ export function EvidenceImageLink({ src, alt }: { src: string; alt: string }) {
   const size = panel ? [panel.width, panel.height] : dimensions[src]
   return <span className="evidence-image-tools">
     {size && <span>{size[0]} × {size[1]} px{panel ? " · 선택 영역" : ""}</span>}
-    <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`${alt} 이미지 파일 열기 (새 탭)`}>원본 보기 ↗</a>
+    {panel && <a className="evidence-panel-link" href={panel.path} target="_blank" rel="noopener noreferrer" aria-label={`${alt} 선택 영역 크게 보기 (새 탭)`}>크게 보기 ↗</a>}
+    <a className="evidence-original-link" href={src} target="_blank" rel="noopener noreferrer" aria-label={`${alt} 이미지 파일 열기 (새 탭)`}>원본 보기 ↗</a>
   </span>
 }

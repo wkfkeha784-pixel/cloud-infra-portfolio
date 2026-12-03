@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import ProjectVisual from './ProjectVisual'
 type Feature = { title: string; body: string }
 type Flow = { title: string; nodes: string[]; description: string }
@@ -81,27 +82,27 @@ const labbitRoles = [
   { title: 'DevOps · GitOps', body: 'Kubernetes/Helm/Argo CD·배포 자동화' },
   { title: 'Observability · Performance', body: 'Prometheus/Grafana·로그·Trace·Alerting·성능 측정' },
 ]
-type Group = { title: string; features: number[]; flows: number[]; visual?: string }
+type Group = { id: string; title: string; features: number[]; flows: number[]; visual?: string }
 const groups: Record<string, Group[]> = {
   durian: [
-    {title:'입장 제어와 비동기 신청 처리', features:[0,1,2], flows:[0]},
-    {title:'자동 확장과 운영', features:[3,4], flows:[1], visual:'durian'},
+    {id:'admission',title:'입장 제어와 비동기 신청 처리', features:[0,1,2], flows:[0]},
+    {id:'autoscaling',title:'자동 확장과 운영', features:[3,4], flows:[1], visual:'durian'},
   ],
   bluebell: [
-    {title:'서비스와 네트워크 구조', features:[0,1], flows:[], visual:'bluebell'},
-    {title:'배포·복구 자동화', features:[2,4], flows:[0,1]},
-    {title:'데이터 보호와 관측', features:[3,5], flows:[2,3]},
+    {id:'network',title:'서비스와 네트워크 구조', features:[0,1], flows:[], visual:'bluebell'},
+    {id:'deployment-recovery',title:'배포·복구 자동화', features:[2,4], flows:[0,1]},
+    {id:'data-observation',title:'데이터 보호와 관측', features:[3,5], flows:[2,3]},
   ],
   onereport: [
-    {title:'신고부터 기관 대응까지', features:[0,1], flows:[], visual:'onereport'},
-    {title:'API와 AWS PoC 구현', features:[2,3], flows:[0]},
+    {id:'report-routing',title:'신고부터 기관 대응까지', features:[0,1], flows:[], visual:'onereport'},
+    {id:'api-poc',title:'API와 AWS PoC 구현', features:[2,3], flows:[0]},
   ],
   labbit: [
-    {title:'서비스 이용과 실습환경 수명주기', features:[0,1,2], flows:[0]},
-    {title:'기관망 연결과 다중 Pod 운영', features:[3,4,5], flows:[], visual:'owner'},
-    {title:'인프라·배포·운영 접근', features:[6,7,8], flows:[2]},
-    {title:'통합 관측과 운영 문제 해결', features:[9,10], flows:[], visual:'observation'},
-    {title:'멀티리전 DR과 복구 안전성', features:[11], flows:[5], visual:'dr'},
+    {id:'lab-lifecycle',title:'서비스 이용과 실습환경 수명주기', features:[0,1,2], flows:[0]},
+    {id:'connector-ownership',title:'기관망 연결과 다중 Pod 운영', features:[3,4,5], flows:[], visual:'owner'},
+    {id:'infra-delivery',title:'인프라·배포·운영 접근', features:[6,7,8], flows:[2]},
+    {id:'observability',title:'통합 관측과 운영 문제 해결', features:[9,10], flows:[], visual:'observation'},
+    {id:'disaster-recovery',title:'멀티리전 DR과 복구 안전성', features:[11], flows:[5], visual:'dr'},
   ],
 }
 function FlowDiagram({ flow }: { flow: Flow }) {
@@ -118,8 +119,11 @@ export default function ProjectImplementation({ slug }: { slug: string }) {
     <h3>주요 기능과 구현 방식</h3>
     <p>{story.intro}</p>
     {slug === "labbit" && <div className="team-role-breakdown"><h3>팀 역할 분담</h3><dl className="implementation-features">{labbitRoles.map(role => <div key={role.title}><dt>{role.title}</dt><dd>{role.body}</dd></div>)}</dl></div>}
-    {groups[slug].map(group => <section className="implementation-topic" key={group.title}>
-      <h4 className="implementation-topic-title">{group.title}</h4>
+    <nav className="implementation-topic-nav" aria-label="팀 구현 주제 바로가기">
+      <ol>{groups[slug].map(group => <li key={group.id}><Link to={`#team-${group.id}`}>{group.title}</Link></li>)}</ol>
+    </nav>
+    {groups[slug].map(group => <section className="implementation-topic" id={`team-${group.id}`} key={group.id} aria-labelledby={`team-${group.id}-title`} tabIndex={-1}>
+      <h4 className="implementation-topic-title" id={`team-${group.id}-title`}>{group.title}</h4>
       {group.visual && <ProjectVisual name={group.visual}/>}
       <dl className="implementation-features">
         {group.features.map(index => story.features[index]).map(feature => <div key={feature.title}><dt>{feature.title}</dt><dd>{feature.body}</dd></div>)}

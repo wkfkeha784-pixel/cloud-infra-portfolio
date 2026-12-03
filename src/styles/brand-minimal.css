@@ -231,3 +231,12 @@ main .next-project a{font-size:15px;color:var(--teal)}
  .project-visual{padding:12px}
 }
 @media(max-width:540px){.team-role-breakdown .implementation-features{grid-template-columns:1fr}.implementation-topic-title{font-size:18px}.implementation-topic{margin:24px 0}}
+
+/* Deep links for long technical chapters and original-size evidence access. */
+.implementation-topic-nav{margin:18px 0 24px;padding:10px 0;border-block:1px solid var(--line)}
+.implementation-topic-nav ol{display:flex;flex-wrap:wrap;column-gap:20px;row-gap:4px;margin:0;padding:0;list-style:none}
+.implementation-topic-nav li{margin:0;padding:0;min-width:0;list-style:none}
+.implementation-topic-nav a{display:inline-flex;align-items:center;min-height:36px;color:var(--teal);font-size:13px;line-height:1.5;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.implementation-topic{scroll-margin-top:88px}
+.evidence-image-tools .evidence-panel-link{font-weight:600}
+@media(max-width:540px){.implementation-topic-nav ol{display:grid;grid-template-columns:1fr;gap:0}.implementation-topic-nav a{min-height:44px}.evidence-image-tools a{min-height:44px}}
