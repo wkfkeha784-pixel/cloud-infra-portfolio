@@ -114,7 +114,7 @@ export default function Home() {
               <div className="timeline-content">
                 <span className="timeline-category">교육</span>
                 <h3>KT Cloud Infrastructure Bootcamp</h3>
-                <p>진행 중 · AWS / OpenStack / Kubernetes</p>
+                <p>과정 종료 · AWS / OpenStack / Kubernetes</p>
               </div>
             </article>
           </div>
