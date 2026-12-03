@@ -24,3 +24,10 @@
 - Drive 수료 백업 / 06_프로젝트 자료 / 01_Bluebell (1차)에 시연 MP4(48,196,097B)와 최종 발표 PPTX/PDF를 확인. Library Portfolio_Evidence_2026의 20261016 원본화질 ZIP 및 개선캡처 ZIP을 실제 열어 확인: BB01 685×420, BB02 700×765, BB03 1355×465, BB06 1370×280. 원본은 1920×1080 프레임. 두 ZIP 모두 PRIVATE_REVIEW_ONLY 및 비식별 검토가 필요하다.
 - 기존 75_Phase2_Gate_G43-2 감사 기록에서 통제 복구 시험의 인스턴스와 시연 영상 인스턴스가 다름을 확인했다. BB06은 영상 시점의 TG 정상 상태일 뿐 현재 240×114 교체 인스턴스 시험 증빙과 동일 프레임임을 입증하지 못한다. 따라서 원본/팀 자료를 공개 저장소에 업로드하지 않고 현 증빙 유지. 정확히 같은 시험의 고해상도 원본을 확보하거나, 별도 시연 증빙임을 명시하여 비식별·공개 범위 확인 후 채택한다.
 - 신규 테마 QA 및 실제 Preview는 미완료. 기존 Labbit PR, 원본 자료, 제출본 및 main은 변경하지 않는다.
+
+## 4차: 서비스 목적과 기술 성과 분리
+- 사용자 피드백: Bluebell이 무엇을 하는 서비스인지 첫 화면에서 이해하기 어렵다. Drive 수료 백업의 Bluebell_final_presentation.pdf 2–4, 9쪽을 대조: 9쪽 Bluebell Guestbook 시연 화면, Nginx/Flask 및 replica/Target Group/API 검증; 2쪽 AWS와 Local DB 요청 흐름; 3–4쪽 반복 가능한 복구/검증 목표. 기존 상세 캡션도 방명록 서비스 및 MariaDB 저장 흐름을 명시한다.
+- 홈·상세 제목 및 설명은 방명록 웹 서비스 기반 하이브리드 인프라 구축으로 수정. 7/13 EventBridge 비활성 통제 시험, 팀/개인 기여, 모든 기존 성과 수치 및 증빙은 유지한다. 무인 자동 복구 실증을 주장하지 않는다.
+- 나머지 Durian/OneReport/Labbit도 기존 프로젝트 정의로부터 서비스 목적을 짧게 제시한다. 30초 소개의 주요 결과에는 제목 반복 대신 기존 home.results의 첫 성과를 표시한다. 홈/상세 서비스 소개 테스트를 추가한다.
+- Labbit 동시 PR #38이 projects.ts와 portfolio.spec.mjs를 변경하므로 이번에는 별도 읽기용 projectPresentation.ts로 표현만 분리했다. #38 정리 후 중복 Bluebell 제목을 기준 데이터에 통합할 후보로 기록한다.
+- 이전 테마 Web CI 성공, Browser QA는 새 증분 작성 직전 진행 중이었다. 최신 HEAD 재검증 전 운영 반영하지 않는다.

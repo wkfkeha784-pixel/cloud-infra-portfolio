@@ -68,7 +68,7 @@ export default function BluebellDetail({ project }: { project: Project }) {
           <span className="eyebrow">PROJECT {project.order} · CLOUD INFRASTRUCTURE</span>
           <h1><span className="bluebell-project-name">{project.name}</span>{' '}<span className="bluebell-headline">{bluebellReading.headline}</span></h1>
           <p className="bluebell-subtitle">{project.subtitle}</p>
-          <p className="project-detail-summary">{project.summary}</p>
+          <p className="project-detail-summary">{bluebellReading.serviceSummary}</p>
           <h2 className="bluebell-results-title">확인한 핵심 결과</h2>
           <div className="bluebell-highlights" aria-label="Bluebell 핵심 성과">
             {bluebellReading.highlights.map((item) => (

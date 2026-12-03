@@ -1,11 +1,13 @@
+import { projectPresentation } from '../data/projectPresentation'
 import type { Project } from '../data/projects'
 
 /** Concise recruiter-facing introduction. The detailed evidence below remains intact. */
 export default function ProjectQuickRead({ project }: { project: Project }) {
+  const presentation = projectPresentation(project)
   const summary = [
-    { title: '프로젝트 소개', description: project.subtitle },
+    { title: '프로젝트 소개', description: presentation.service },
     { title: '사용 기술', description: project.tags.slice(0, 5).join(' · ') },
-    { title: '주요 결과', description: project.home.headline },
+    { title: '주요 결과', description: presentation.result },
     { title: '담당 역할', description: project.role },
   ]
 
