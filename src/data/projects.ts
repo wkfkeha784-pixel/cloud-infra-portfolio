@@ -421,10 +421,10 @@ export const projects: Project[] = [
     order: '04',
     name: 'Labbit',
     metadata: {
-      timeline: '2026.09.16–12.03 예정',
+      timeline: '2026.09.16–12.03',
       team: '최종 발표자료 기준 7명',
     },
-    status: '최종 발표 준비',
+    status: '프로젝트 종료',
     subtitle: 'AWS 중앙 SaaS · 기관 OpenStack 실습환경 · 멀티리전 DR',
     problem: '교육기관의 반복적인 실습 VM 생성·접속 안내·자원 정리 부담을 줄이는 브라우저 기반 실습 서비스.',
     role: 'Frontend·API/WSS·브라우저 검증 / Osaka DR Delivery·보안 CI',
@@ -584,7 +584,7 @@ export const projects: Project[] = [
       { label: 'PR #199 · 이미지 보안 CI', href: 'https://github.com/ktcloud4-SL/labbit-app/pull/199' },
     ],
     boundaryNotes: [
-      '2026-11-30 개인 담당 기술 업무 종료, 12/03 교육 종료 예정.',
+      '2026-11-30 개인 담당 기술 업무 종료, 2026-12-03 프로젝트 및 교육 과정 종료.',
       '실제 READY 실습환경 및 인증 흐름의 브라우저 검증과 개별 DR 안전성 시험을 수행했습니다.',
       '통합 DR RTO/RPO 실측 및 최종 보안 이미지 운영 배포는 확인하지 못했습니다.',
       'Browser → SaaS → Connector → 실제 OpenStack VM 경로',

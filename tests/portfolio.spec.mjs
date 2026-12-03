@@ -113,7 +113,7 @@ test('onereport: PR evidence cards preserve validation snapshots and hide privat
 test('labbit: evidence cards keep closeout state, contract boundary, and PR snapshots visible', async ({ page }) => {
   await page.goto('/projects/labbit', { waitUntil: 'networkidle' })
 
-  await expect(page.getByText('최종 발표 준비', { exact: true })).toBeVisible()
+  await expect(page.getByText('프로젝트 종료', { exact: true })).toBeVisible()
 
   const cards = page.locator('.evidence-snapshot-card')
   await expect(cards).toHaveCount(4)
@@ -169,6 +169,7 @@ test('home: four case-study cards and contact links are present', async ({ page 
     '대한민국 육군 · 정보통신 병과 장교',
     'KT Cloud Infrastructure Bootcamp',
   ])
+  await expect(page.locator('#experience')).toContainText('과정 종료 · AWS / OpenStack / Kubernetes')
   const timelineDates = await page.locator('#experience .timeline article > span').allTextContents()
   expect(timelineDates).toEqual([
     '2016.02–2020.03',
@@ -283,7 +284,7 @@ test('home: project summaries show results and open the matching case', async ({
   await expect(onereport).toContainText('Smoke 검증 통과')
   await expect(onereport).toContainText('규칙 기반 분석')
   const labbit = additional.getByRole('article').filter({ hasText: 'Labbit' })
-  await expect(labbit.getByText('최종 발표 준비', { exact: true })).toBeVisible()
+  await expect(labbit.getByText('프로젝트 종료', { exact: true })).toBeVisible()
   await expect(labbit.getByText(/권한 변경 후 이전 파일 차단/)).toBeVisible()
   await expect(labbit.getByText(/DR 배포 검증 · 이미지 개선 PR CI 6\/6 통과/)).toBeVisible()
 

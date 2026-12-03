@@ -5,7 +5,7 @@ const projects = [
   { slug: 'durian', timeline: '2026.07.15-08.18', team: '최종 3명', role: '팀원' },
   { slug: 'bluebell', timeline: '교육 프로젝트 2026.06.11-07.14', team: '최종 5명', role: '팀장' },
   { slug: 'onereport', timeline: '2026.08.19-08.21 해커톤', team: '역할표 8명 · Backend 공동 2명', role: 'Backend 공동' },
-  { slug: 'labbit', timeline: '2026.09.16–12.03 예정', team: '최종 발표자료 기준 7명', role: 'Frontend' },
+  { slug: 'labbit', timeline: '2026.09.16–12.03', team: '최종 발표자료 기준 7명', role: 'Frontend' },
 ]
 
 for (const width of [1440, 768, 390, 320]) {
