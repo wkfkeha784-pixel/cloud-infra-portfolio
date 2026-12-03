@@ -189,3 +189,5 @@ main .next-project a{font-size:15px;color:var(--teal)}
 .home-page .project-card .project-details{gap:13px}
 .home-page .project-card .project-results li{margin:5px 0}
 @media(max-width:760px){.implementation-flow ol{grid-template-columns:minmax(0,1fr);gap:0}.implementation-flow li{padding:10px 0}.team-implementation{margin:24px 0}}
+
+.team-role-breakdown{margin:24px 0}.team-role-breakdown h3{font-size:18px;color:var(--text)}.team-role-breakdown .implementation-features>div{padding:10px 0}

@@ -17,16 +17,20 @@ const stories: Record<string, Story> = {
     ],
   },
   bluebell: {
-    intro: '팀은 방명록 웹 서비스의 요청 경로를 AWS와 온프레미스 사이에 구성하고, 서버 배포와 교체 이후에도 서비스 상태를 확인할 수 있는 운영 체계를 구축했습니다.',
+    intro: '방명록 서비스는 Web·WAS·DB의 연결을 검증하기 위한 실제 애플리케이션입니다. 팀은 기본 요청 경로 구축에서 시작해 가용성, 반복 배포, 인스턴스 교체 복구, 관측까지 단계적으로 연결했습니다.',
     features: [
-      { title: '방명록 서비스', body: 'Nginx 웹 계층과 Flask API를 통해 방명록 작성·조회·수정·삭제를 제공하고, MariaDB posts 테이블에 데이터를 저장합니다.' },
-      { title: '하이브리드 3-Tier', body: 'Public ALB로 Web 요청을 분산하고 Internal WAS LB를 거쳐 API를 호출합니다. AWS의 Web/WAS와 로컬 HAProxy·MariaDB를 연결했습니다.' },
-      { title: '구성 및 배포 자동화', body: 'Ansible Inventory와 Docker Swarm을 이용해 서버 구성, 서비스 배치, 교체 노드의 Join·Label 및 Exporter 설치를 연결했습니다.' },
-      { title: '복구 설계와 모니터링', body: 'EventBridge·SSM·ASG를 연결하는 복구 경로를 설계하고, 통제 실행으로 서비스·Target Group·HTTP 응답·관측 대상 재편입을 확인했습니다. 무인 자동 복구 전체를 실증한 시험은 아닙니다.' },
+      { title: '방명록과 계층별 역할', body: 'Nginx는 정적 화면 제공과 API reverse proxy를, Flask는 비즈니스 로직과 DB 접근을 담당합니다. 방명록 작성·조회·수정·삭제를 제공하며 메시지를 MariaDB posts 테이블에 저장합니다.' },
+      { title: '네트워크와 가용성', body: 'Public ALB를 외부 진입점으로 두고 Web·WAS를 2개 가용영역에 배치했습니다. Web에서 Internal NLB를 통해 Private WAS에 접근하고, WAS에서 로컬 DB Proxy로 연결합니다. WAS·DB 직접 외부 노출을 제한하고 Bastion 관리 경로와 서비스 경로를 분리했습니다. Private 서버의 패키지 설치·이미지 Pull에는 NAT Gateway 경로를 사용했습니다.' },
+      { title: 'Ansible과 Docker Swarm 배포', body: 'Bootstrap playbook으로 OS·Docker를 준비하고, Swarm playbook으로 Worker Join·Label을 구성합니다. Bastion은 Manager, Web·WAS는 Worker로 사용하고 각 서비스의 Desired State를 2 Replica로 설정했습니다. Web·WAS 배포와 Exporter 설치를 playbook으로 표준화했습니다.' },
+      { title: 'DB 클러스터와 백업', body: '온프레미스 DB 3대를 클러스터로 구성하고 앞단 HAProxy로 DB 요청을 분산하도록 구축했습니다. Cron으로 정기 DB 덤프를 생성하고 AWS S3에 업로드하며 Lifecycle 정책을 활용하는 백업 체계를 구성했습니다. 이 설명은 구축 범위이며 무중단 Failover나 복구 시간의 실측 결과를 의미하지 않습니다.' },
+      { title: '장애복구 자동화 설계', body: 'Swarm은 살아 있는 Worker 사이의 컨테이너 재배치를 담당하지만 EC2 자체 장애에는 신규 노드 생성과 운영 편입이 필요합니다. EventBridge 상태 이벤트 → SSM Run Command → Bastion 복구 스크립트 → ASG Replacement·Swarm Join/Label·Target Group 수렴으로 복구를 연결했습니다. 최종 통제 시험 조건은 아래 검증 기록에 명시합니다.' },
+      { title: '관측 및 알림 프로비저닝', body: 'Bastion을 통해 인터넷이 격리된 Monitor 인스턴스에 Prometheus·Grafana를 배포하고 node_exporter(노드), cAdvisor(컨테이너), mysqld_exporter(DB)의 메트릭을 수집했습니다. Dashboard·Alerting 설정을 프로비저닝하고 Node Down·Memory High 알림 및 이메일 Contact Point를 구성했습니다.' },
     ],
     flows: [
-      { title: '서비스 요청 흐름', nodes: ['방문자', 'Public ALB / Nginx', 'Internal WAS LB / Flask', 'Local HAProxy', 'MariaDB'], description: '사용자 요청이 Web·WAS를 지나 DB에 반영되는 경로를 팀이 구축했습니다.' },
+      { title: '인프라 구축과 배포 흐름', nodes: ['VPC / Subnet / EC2 / SG', 'Web–WAS–DB 연결', '2AZ / LB / Target Group', 'Bastion / Ansible Bootstrap', 'Swarm Join / Label', 'Web·WAS Stack / Exporter 배포'], description: '기본 인프라를 연결한 후 가용성을 보완하고 서버 및 서비스 구성을 표준화했습니다.' },
       { title: '교체 노드 운영 편입', nodes: ['ASG Replacement', 'Dynamic Inventory / Ansible', 'Swarm Join / Label', 'Target Group Healthy', 'HTTP / Prometheus 확인'], description: '노드 생성 자체를 복구 완료로 보지 않고 서비스 응답과 관측 복원까지 확인했습니다.' },
+      { title: 'DB 백업 흐름', nodes: ['Cron / mysqldump', '백업 파일 생성', 'AWS S3 업로드 / Lifecycle'], description: '운영 데이터와 별도로 백업 파일을 보관하고 저장소 수명주기를 관리하는 구성입니다.' },
+      { title: '관측과 알림 흐름', nodes: ['Node / Container / DB Exporter', 'Prometheus Scrape', 'Grafana Dashboard / Alerting', 'Email Contact Point'], description: '서버·컨테이너·DB 관측 지표를 수집하고 운영자에게 이상 상태를 전달하는 흐름입니다.' },
     ],
   },
   onereport: {

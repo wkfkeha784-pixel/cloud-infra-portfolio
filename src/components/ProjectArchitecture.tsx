@@ -26,18 +26,18 @@ const views: Record<string, ArchitectureView> = {
   bluebell: {
     introduction: 'AWS에서 Web·WAS를 처리하고, 내부 연결을 통해 온프레미스 DB로 이어지는 3-Tier 구조입니다.',
     lanes: [
-      { environment: 'AWS · Web / WAS', nodes: [
+      { environment: 'AWS · 2AZ · Public Web / Private WAS', nodes: [
         { title: 'Public ALB', detail: '외부 요청 분산' },
         { title: 'Web · Nginx', detail: '웹 계층' },
-        { title: 'Internal WAS LB', detail: '내부 로드밸런싱' },
+        { title: 'Internal WAS LB', detail: 'NLB · Private WAS 분산' },
         { title: 'WAS · Flask', detail: 'API 처리' },
       ] },
       { environment: 'Local · On-Premise', nodes: [
         { title: 'HAProxy', detail: 'DB 연결 프록시' },
-        { title: 'MariaDB', detail: '데이터 저장' },
+        { title: 'MariaDB', detail: '3노드 클러스터' },
       ] },
     ],
-    supporting: ['Ansible·Docker Swarm으로 구성·배포', 'ASG 교체 후 Target Group·HTTP·모니터링 확인'],
+    supporting: ['관리: Bastion · Ansible · Swarm / Private 서버 외부 통신: NAT Gateway', '관측: node_exporter · cAdvisor · mysqld_exporter → Prometheus · Grafana', '백업: 정기 DB 덤프 → AWS S3 / Lifecycle', '복구: ASG 교체 후 Target Group·HTTP·모니터링 확인'],
     laneConnection: 'AWS의 API 서버에서 온프레미스 DB로 연결',
   },
   onereport: {

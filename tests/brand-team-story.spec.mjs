@@ -16,3 +16,12 @@ test('team project features, deployment flow and evidence scope are readable wit
   await page.goto('/projects/bluebell')
   await expect(page.locator('#recovery')).toContainText('EventBridge 규칙 2개를 끄고')
 })
+
+test('Bluebell covers the team presentation without overstating final validation', async ({page}) => {
+  await page.goto('/projects/bluebell')
+  const story=page.locator('.team-implementation')
+  for(const term of ['NAT Gateway','2개 가용영역','NLB','3대를 클러스터','Cron','AWS S3','mysqld_exporter','Memory High','Docker Swarm']) await expect(story).toContainText(term)
+  await expect(page.locator('.team-role-breakdown dt')).toHaveCount(5)
+  await expect(page.locator('.team-role-breakdown')).toContainText('본인')
+  await expect(page.locator('#recovery')).toContainText('EventBridge 규칙 2개를 끄고')
+})

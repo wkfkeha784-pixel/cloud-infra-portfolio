@@ -101,6 +101,16 @@ export default function BluebellDetail({ project }: { project: Project }) {
               <div className="bluebell-subheading"><h3>팀과 함께 구축한 운영 영역</h3></div>
               <ul>{project.projectResults?.map((item) => <li key={item}>{item}</li>)}</ul>
             </div>
+            <div className="team-role-breakdown">
+              <h3>팀 역할 분담</h3>
+              <dl className="implementation-features">
+                <div><dt>팀장 · Web/WAS 및 AWS 통합 검증 (본인)</dt><dd>일정·문서·발표, Web–WAS 구축, AWS 요청 경로 및 통합 검증</dd></div>
+                <div><dt>인프라 자동화</dt><dd>Ansible, Docker Swarm, IaC 기반 배포 및 복구 자동화</dd></div>
+                <div><dt>Web</dt><dd>Nginx 기반 웹 계층 구축</dd></div>
+                <div><dt>DB</dt><dd>Local HAProxy, DB 클러스터와 백업 구축</dd></div>
+                <div><dt>Monitoring</dt><dd>관측 스택·Exporter·Alerting 프로비저닝 자동화</dd></div>
+              </dl>
+            </div>
             <div className="tags" aria-label="Bluebell 기술 스택">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
           </ReadingSection>
 
