@@ -64,3 +64,5 @@
 - p2–9 서비스 목적, 7인 역할(실명 제외), 협업·기관 관리자/강사/학생·Workspace; p10–13 중앙/기관망, Multi-AZ/DR, IaC/FinOps, WAF; p14–19 수명주기·Owner Registry/peer/Reconciliation·WSS/PTY·Connector 설치·NetworkPolicy; p20–23 보안 CI/GitOps·Public/Private Ops·팀 배포 장애 사례; p24–27 Observability; p28–30 Warm Standby·복구 안전 제어를 공통 구현 설명에 반영. 기존 #38 변경 경로는 건드리지 않음. 기존 architecture node 7개 유지, 신규 기능/역할/DR 경계 테스트 추가.
 - p29 RTO 25분10초는 반자동 시나리오 산정, RPO 41초는 관측된 복제 지연 최저(41~221초); 공식 통합 RTO/RPO 미측정·미검증 유지. p27 10 VU p95 약16ms/동시 Terminal 10개 3분 등의 팀 측정은 발표자료에 있으나 원본 시험 증빙 대조 전 새 성과로 추가하지 않음. p17–19의 절대적 보안·무지연·설치시간 단축 주장 및 p20 무중단 주장 역시 그대로 옮기지 않음. 공개용 문장은 설계/구현 범위로 제한하고 개인 성과와 구분. 팀원 실명·내부 IP·계정·비밀정보/원본 슬라이드 이미지 게시 없음.
 - 4개 발표 원본 대조 및 콘텐츠 초안 반영 완료. 남은 일: 실제 렌더에서 잘린 패널 확인, 양 테마 전체 스크롤·정보 구조(특히 늘어난 Labbit 본문) 시각 QA, 시험 수치·기여·캡션과 실제 기록 대조. 영상/작업일지 추가 원본 확인은 필요한 증빙에 한정한다. 최신 CI 결과 확인 전 운영 병합 금지.
+
+- 직전 fd49e7cb20efe273a628aedefcba7f1fae7be574 Browser QA 47128279378 failure: 108 passed / 4 failed. Job 144330727715 로그의 네 화면 폭 Durian 회귀는 캡션에 QueuePilot 명칭을 재도입한 동일 오류. 기존 금지 명칭 테스트를 유지하고 일반 서비스명으로 교체. Labbit 관측 흐름도는 메트릭/알림과 로그/Trace를 분리하여 S3를 모든 신호의 직렬 경로로 오인하지 않도록 보완. 최신 CI 재검증 필요.

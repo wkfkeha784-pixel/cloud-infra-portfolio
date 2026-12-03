@@ -110,7 +110,7 @@ export default function DurianDetail({ project }: { project: Project }) {
             <VideoStill
               src="/evidence/video/durian-service.webp"
               alt="Durian 시연에서 학생 입장 완료와 개설 강좌 및 신청 상태 요약 지표가 표시된 화면"
-              caption="QueuePilot 수강신청 시연 · 입장 완료와 강좌·신청 상태 요약 영역. 강좌 목록은 원본 화면에서 확인할 수 있습니다."
+              caption="수강신청 서비스 시연 · 입장 완료와 강좌·신청 상태 요약 영역. 강좌 목록은 원본 화면에서 확인할 수 있습니다."
             />
           </CaseSection>
 
