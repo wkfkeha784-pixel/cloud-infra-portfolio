@@ -44,3 +44,28 @@ test('Labbit explains whole-team service, ownership, deployment, observability a
   await expect(page.locator('#dr')).toContainText('공식 통합 RTO/RPO는 미측정·미검증')
   await expect(page.locator('#flow .story-architecture-node')).toHaveCount(7)
 })
+
+for (const width of [1440,768,390,320]) {
+  test(`visual case-study diagrams ${width}px: readable connections and no overflow`, async ({page}) => {
+    await page.setViewportSize({width,height:1000})
+    await page.emulateMedia({colorScheme:'light'})
+    for (const [slug,count] of [['durian',1],['bluebell',1],['onereport',1],['labbit',3]]) {
+      await page.goto('/projects/'+slug)
+      await expect(page.locator('.project-visual')).toHaveCount(count)
+      for (const theme of ['light','dark']) {
+        if(theme==='dark') await page.getByRole('button',{name:'다크 모드로 변경'}).click()
+        await expect(page.locator('html')).toHaveAttribute('data-theme',theme)
+        for (const visual of await page.locator('.project-visual').all()) {
+          await visual.scrollIntoViewIfNeeded()
+          await expect(visual).toBeVisible()
+          expect(await visual.evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(2)
+          for(const node of await visual.locator('.visual-node').all()) {
+            expect(await node.evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(2)
+          }
+        }
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(2)
+      }
+      await page.getByRole('button',{name:'라이트 모드로 변경'}).click()
+    }
+  })
+}
