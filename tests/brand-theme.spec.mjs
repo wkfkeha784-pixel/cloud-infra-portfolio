@@ -36,7 +36,7 @@ for (const width of [1440,390,320]) {
         }
       }
       const contrastAudit = await page.evaluate(() => {
-        const rgb = s => (s.match(/[\\d.]+/g)||[]).map(Number)
+        const rgb = s => (s.match(/[\d.]+/g)||[]).map(Number)
         const luma = c => c.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0)
         const issues = []
         let checked=0, skipped=0
