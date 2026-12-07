@@ -28,9 +28,6 @@ export default function Home() {
           <div>
             <span className="eyebrow">신입 클라우드 인프라 엔지니어</span>
             <h1>박희철</h1>
-            <p className="hero-support">
-              팀과 함께 만든 클라우드 시스템의 구조와 문제 해결 경험을 소개합니다.
-            </p>
             <div className="hero-actions">
               <a className="button" href="#projects">프로젝트 보기</a>
               <a className="button button-secondary" href="mailto:wkfkeha784@gmail.com">

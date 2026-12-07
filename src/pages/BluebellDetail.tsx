@@ -25,12 +25,13 @@ function CaseCopy({ label, children }: { label: string; children: ReactNode }) {
   return <div className="bluebell-case-copy"><h4>{label}</h4>{children}</div>
 }
 
-function EvidenceCase({ item, title, problem, action, testDate, children }: {
+function EvidenceCase({ item, title, problem, action, testDate, resultGroups, children }: {
   item: EvidenceSnapshot
   title: string
   problem: string
   action: string
   testDate?: string
+  resultGroups?: readonly { label: string; facts: readonly string[] }[]
   children?: ReactNode
 }) {
   return (
@@ -42,10 +43,12 @@ function EvidenceCase({ item, title, problem, action, testDate, children }: {
       <CaseCopy label="확인할 문제"><p>{problem}</p></CaseCopy>
       <CaseCopy label="수행·검증"><p>{action}</p></CaseCopy>
       {children}
-      <div className="bluebell-case-result">
-        <h4>확인한 결과</h4>
-        <ul>{item.facts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
-      </div>
+      {(resultGroups ?? [{ label: '확인한 결과', facts: item.facts }]).map((group) => (
+        <div className="bluebell-case-result" key={group.label}>
+          <h4>{group.label}</h4>
+          <ul>{group.facts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
+        </div>
+      ))}
       {item.image && (
         <figure className="evidence-snapshot-figure bluebell-evidence-figure">
           <EvidenceImage src={item.image} alt={item.image.endsWith("bluebell-monitoring.webp") ? "Bluebell 시연 당시 Grafana CPU 및 메모리 관측 패널" : item.imageAlt ?? item.title} />

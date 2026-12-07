@@ -30,9 +30,27 @@ export const bluebellReading = {
     },
     monitoring: {
       testDate: '2026-07-13',
-      title: '교체된 노드를 관측 대상으로 다시 편입하고 알림 상태를 확인했습니다.',
+      title: '교체 노드를 Test Monitor의 관측 대상으로 다시 편입했습니다.',
       problem: '서비스가 복구돼도 교체된 노드가 관측 대상에서 빠지면 이후 장애를 판단하기 어려웠습니다.',
-      action: '7/13 최종 교체 시험은 Test Monitor만 사용해 node_exporter(9100)·cAdvisor(8080)의 Prometheus Target UP과 기존 대상 정리를 확인했습니다. Grafana 관측·Instance Down 알림은 팀의 관측 구성과 별도 검증 범위이며 Production Monitor를 통한 교체 E2E는 수행하지 않았습니다.',
+      action: '7/13 최종 교체 시험에서 신규 Exporter 등록과 Prometheus Target 상태를 Test Monitor에서 확인했습니다. Production Monitor를 통한 교체 E2E는 수행하지 않았습니다.',
+      resultGroups: [
+        {
+          label: '7/13 통제 시험과 종료 후 정리 · Test Monitor',
+          facts: [
+            'node_exporter · cAdvisor 재편입',
+            'Prometheus 9100·8080 Target UP',
+            '신규 Web Node → Service → Target Group → Monitoring 연속성 검증',
+            '시험 종료 후 운영자가 별도로 갱신해 stale target 제거',
+          ],
+        },
+        {
+          label: '별도 팀 검증 · Grafana와 알림',
+          facts: [
+            'Grafana 관측 대상 갱신',
+            'Instance Down 감지 · Email / Contact Point 알림',
+          ],
+        },
+      ],
     },
   },
   followup: '반복 장애 시험과 RTO/RPO 측정 자동화, HTTPS·보안그룹 보완, DB 정합성·failover 검증 및 알림 체계 이중화를 후속 과제로 정리했습니다.',

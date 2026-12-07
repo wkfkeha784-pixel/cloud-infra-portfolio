@@ -34,7 +34,7 @@ export default function ProjectCard({ project }: { project: Project }) {
             {home.results.map((result) => (
               <li key={result.text}>
 
-                <span>{result.scope === 'MY' ? '개인 · ' : '팀 · '}</span><span>{result.text}</span>
+                <span>{result.scope === 'MY' ? '개인 · ' : '팀 · '}{result.text}</span>
               </li>
             ))}
           </ul>
