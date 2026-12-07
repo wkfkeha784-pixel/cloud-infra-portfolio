@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import { matchPath, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
@@ -23,13 +23,17 @@ function RouteTitle() {
 function RouteScrollBehavior() {
   const { pathname, hash } = useLocation()
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const target = hash
       ? document.getElementById(decodeURIComponent(hash.slice(1)))
       : document.querySelector<HTMLElement>('main h1')
     if (!target) return
 
+    // Capture focus at route commit, before the next user interaction.
+    const focusedAtSchedule = document.activeElement
     const frame = requestAnimationFrame(() => {
+      // A newer focus action takes precedence over delayed route restoration.
+      if (document.activeElement !== focusedAtSchedule) return
       if (hash) target.scrollIntoView({ block: 'start', behavior: 'instant' })
       else window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
 
