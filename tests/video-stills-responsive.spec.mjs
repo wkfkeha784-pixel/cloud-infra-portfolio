@@ -2,13 +2,13 @@ import { test, expect } from '@playwright/test'
 
 const cases = [
   { slug: 'durian', images: [
-    ['#architecture', '/evidence/video/durian-service.webp'],
-    ['#evidence', '/evidence/video/durian-monitoring.webp'],
+    ['#architecture', '/evidence/video/durian-admission-panel.svg'],
+    ['#evidence', '/evidence/video/durian-kafka-panel.svg'],
   ] },
   { slug: 'bluebell', images: [
-    ['#architecture', '/evidence/video/bluebell-service.webp'],
+    ['#architecture', '/evidence/video/bluebell-message-panel.svg'],
     ['#web-was', '/evidence/video/bluebell-target-healthy.webp'],
-    ['#monitoring', '/evidence/video/bluebell-monitoring.webp'],
+    ['#monitoring', '/evidence/video/bluebell-cpu-memory-panel.svg'],
   ] },
 ]
 

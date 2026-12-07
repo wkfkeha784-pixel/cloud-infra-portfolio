@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { matchPath, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
@@ -22,16 +22,27 @@ function RouteTitle() {
 
 function RouteScrollBehavior() {
   const { pathname, hash } = useLocation()
+  const initialPathname = useRef<string | null>(pathname)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    // A fresh document without a fragment keeps native scroll and Tab order.
+    // Keep this guard through StrictMode's setup/cleanup/setup replay. Once
+    // a route or fragment changes, normal destination focus applies again.
+    if (!hash && initialPathname.current === pathname) return
+    initialPathname.current = null
+
     const target = hash
       ? document.getElementById(decodeURIComponent(hash.slice(1)))
       : document.querySelector<HTMLElement>('main h1')
     if (!target) return
 
+    // Capture focus at route commit, before the next user interaction.
+    const focusedAtSchedule = document.activeElement
     const frame = requestAnimationFrame(() => {
-      if (hash) target.scrollIntoView({ block: 'start' })
-      else window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+      // A newer focus action takes precedence over delayed route restoration.
+      if (document.activeElement !== focusedAtSchedule) return
+      if (hash) target.scrollIntoView({ block: 'start', behavior: 'instant' })
+      else window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
 
       // Keep keyboard reading at the destination without adding a tab stop.
       if (!target.hasAttribute('tabindex')) target.tabIndex = -1
@@ -66,7 +77,7 @@ function RouteScrollBehavior() {
       event.preventDefault()
       event.stopPropagation()
       requestAnimationFrame(() => {
-        target.scrollIntoView({ block: 'start' })
+        target.scrollIntoView({ block: 'start', behavior: 'instant' })
         if (!target.hasAttribute('tabindex')) target.tabIndex = -1
         target.focus({ preventScroll: true })
       })

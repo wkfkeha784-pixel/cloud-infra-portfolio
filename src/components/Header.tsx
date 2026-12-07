@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
+import { applyTheme, readTheme, type Theme } from '../theme'
 
 const navItems = [
   { label: 'Projects', href: '/#projects' },
@@ -9,6 +10,12 @@ const navItems = [
 
 export default function Header() {
   const [open, setOpen] = useState(false)
+  const [theme, setTheme] = useState<Theme>(readTheme)
+  function toggleTheme() {
+    const next = theme === 'dark' ? 'light' : 'dark'
+    applyTheme(next, true)
+    setTheme(next)
+  }
 
   return (
     <header className="site-header" onKeyDown={(event) => {
@@ -19,7 +26,8 @@ export default function Header() {
     }}>
       <div className="container header-inner">
         <Link className="brand" to="/" aria-label="박희철 포트폴리오 홈" onClick={() => setOpen(false)}>
-          PH<span>.</span>
+          <img src="/favicon.svg" width="28" height="28" alt="" />
+          <span>jaradom</span>
         </Link>
 
         <button
@@ -54,6 +62,9 @@ export default function Header() {
             Email
           </a>
         </nav>
+        <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={theme === 'dark' ? '라이트 모드로 변경' : '다크 모드로 변경'}>
+          {theme === 'dark' ? '라이트 모드' : '다크 모드'}
+        </button>
       </div>
     </header>
   )

@@ -1,8 +1,10 @@
+import { projectPresentation } from '../data/projectPresentation'
 import { Link } from 'react-router-dom'
 import type { Project } from '../data/projects'
 
 export default function ProjectCard({ project }: { project: Project }) {
   const { home } = project
+  const presentation = projectPresentation(project)
   const featured = home.group === 'featured'
   const titleId = `project-${project.slug}-title`
 
@@ -13,8 +15,9 @@ export default function ProjectCard({ project }: { project: Project }) {
           <p className="project-name"><span aria-hidden="true">{project.order} · </span>{project.name}</p>
           {project.status && <span className="status-badge">{project.status}</span>}
         </div>
-        <h3 id={titleId}>{home.headline}</h3>
-        <p className="project-subtitle">{project.subtitle}</p>
+        <h3 id={titleId}>{presentation.headline}</h3>
+        <p className="project-subtitle">{presentation.service}</p>
+        <p className="project-architecture-summary">{project.subtitle}</p>
         <div className="tags" aria-label={`${project.name} 핵심 기술`}>
           {project.tags.slice(0, 5).map((tag) => <span key={tag}>{tag}</span>)}
         </div>
@@ -31,7 +34,7 @@ export default function ProjectCard({ project }: { project: Project }) {
             {home.results.map((result) => (
               <li key={result.text}>
 
-                <span>{result.text}</span>
+                <span>{result.scope === 'MY' ? '개인 · ' : '팀 · '}{result.text}</span>
               </li>
             ))}
           </ul>
