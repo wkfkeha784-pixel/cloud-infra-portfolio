@@ -38,7 +38,7 @@ const views: Record<string, ArchitectureView> = {
       ] },
     ],
     supporting: ['관리: Bastion · Ansible · Swarm / Private 서버 외부 통신: NAT Gateway', '관측: node_exporter · cAdvisor · mysqld_exporter → Prometheus · Grafana', '백업: 정기 DB 덤프 → AWS S3 / Lifecycle', '복구: ASG 교체 후 Target Group·HTTP·모니터링 확인'],
-    laneConnection: 'AWS의 API 서버에서 온프레미스 DB로 연결',
+    laneConnection: 'AWS WAS → Tailscale 사설 데이터망 → 온프레미스 DB Proxy',
   },
   onereport: {
     introduction: '신고부터 기관 배정·처리 이력까지 연결한 서비스입니다. 아래는 해커톤에서 구현한 AWS PoC 기준입니다.',

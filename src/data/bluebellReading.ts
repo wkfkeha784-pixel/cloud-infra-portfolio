@@ -12,8 +12,8 @@ export const bluebellReading = {
   ],
   highlights: [
     { scope: 'MY', result: 'Web·WAS 2/2', context: '서비스·Target Group·API 응답 통합 검증' },
-    { scope: 'MY', result: '교체 후 서비스 정상화', context: '팀 복구 경로의 서비스 재편입·HTTP 응답 확인' },
-    { scope: 'PROJECT', result: '모니터링 복원', context: 'Exporter 재편입·Grafana 관측·알림 확인' },
+    { scope: 'MY', result: '교체 후 서비스 정상화', context: '7/13 통제 시험 · 서비스 재편입·HTTP 응답 확인' },
+    { scope: 'PROJECT', result: '모니터링 복원', context: 'Test Monitor의 Exporter 관측 확인' },
   ],
   cases: {
     web: {
@@ -22,15 +22,17 @@ export const bluebellReading = {
       action: '7/2 회의에서 팀은 WAS 대상 분산과 Web→WAS 요청 경로를 명확히 하려고 Internal LB 도입을 결정했습니다. 저는 Web–WAS 계층 구축과 연결·검증을 맡아 서비스 replica와 Target Group 상태를 API 응답과 함께 확인했습니다.',
     },
     recovery: {
+      testDate: '2026-07-13',
       title: '새 노드 생성부터 서비스 재편입과 HTTP 응답까지 복구 상태를 확인했습니다.',
       problem: 'EC2 교체 이후에도 Swarm 가입·label, 서비스 배치와 Target Group 편입이 이어져야 요청을 다시 처리할 수 있었습니다.',
       action: '7/13 최종 시험에서는 EventBridge 규칙 2개를 끄고 복구 경로를 통제 실행했습니다. 신규 노드의 Inventory → Ansible·Exporter → Swarm Join·Label → Target Group·HTTP 상태를 연결해 검증했습니다.',
       trigger: 'EC2 상태 이벤트 → EventBridge → SSM → Bastion 복구 스크립트',
     },
     monitoring: {
+      testDate: '2026-07-13',
       title: '교체된 노드를 관측 대상으로 다시 편입하고 알림 상태를 확인했습니다.',
       problem: '서비스가 복구돼도 교체된 노드가 관측 대상에서 빠지면 이후 장애를 판단하기 어려웠습니다.',
-      action: '팀이 구성한 Exporter·Grafana·Alerting을 복구 흐름과 연결해 신규 노드 재편입, 관측 대상 갱신과 Instance Down 알림을 확인했습니다.',
+      action: '7/13 최종 교체 시험은 Test Monitor만 사용해 node_exporter(9100)·cAdvisor(8080)의 Prometheus Target UP과 기존 대상 정리를 확인했습니다. Grafana 관측·Instance Down 알림은 팀의 관측 구성과 별도 검증 범위이며 Production Monitor를 통한 교체 E2E는 수행하지 않았습니다.',
     },
   },
   followup: '반복 장애 시험과 RTO/RPO 측정 자동화, HTTPS·보안그룹 보완, DB 정합성·failover 검증 및 알림 체계 이중화를 후속 과제로 정리했습니다.',

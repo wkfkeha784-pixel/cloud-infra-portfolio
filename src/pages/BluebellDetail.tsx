@@ -25,17 +25,18 @@ function CaseCopy({ label, children }: { label: string; children: ReactNode }) {
   return <div className="bluebell-case-copy"><h4>{label}</h4>{children}</div>
 }
 
-function EvidenceCase({ item, title, problem, action, children }: {
+function EvidenceCase({ item, title, problem, action, testDate, children }: {
   item: EvidenceSnapshot
   title: string
   problem: string
   action: string
+  testDate?: string
   children?: ReactNode
 }) {
   return (
     <article className="evidence-snapshot-card bluebell-case">
       <div className="bluebell-case-meta">
-        <span>구축·운영 검증 · <time dateTime={item.validatedAt}>{item.validatedAt}</time></span>
+        <span>{testDate ? '최종 통제 시험' : '발표자료 기준'} · <time dateTime={testDate ?? item.validatedAt}>{testDate ?? item.validatedAt}</time></span>
       </div>
       <h3>{title}</h3>
       <CaseCopy label="확인할 문제"><p>{problem}</p></CaseCopy>

@@ -122,7 +122,7 @@ export default function DurianDetail({ project }: { project: Project }) {
                   </ol>}
                 </CaseCopy>
                 <CaseResult facts={loadSnapshot.facts} />
-                <p className="implementation-scope">HTTP 300/300은 비동기 요청 수락 기준입니다. DB 300건 Commit 또는 지속 처리량·P95를 측정한 결과는 아닙니다.</p>
+                <p className="implementation-scope">HTTP 300/300은 비동기 요청 수락 기준입니다. DB 300건 Commit 또는 지속 처리량·P95를 측정한 결과는 아닙니다. 8/10 팀 기록에는 Lag 해소 후 4→1 자동축소와 시험 마감 시 Baseline 1개 복원·KEDA Pause 해제가 함께 기록되어 있습니다. 전체 시험을 무개입 축소로 일반화하지 않습니다.</p>
                 
               </article>
             )}

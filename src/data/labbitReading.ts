@@ -15,7 +15,7 @@ export const labbitReading = {
   highlights: [
     { result: 'Terminal·File 구현', context: '세션 재연결 · ETag 기반 파일 충돌 보호' },
     { result: 'DR 배포 검증', context: 'NetworkPolicy · Helm 회귀 · 복구 사전 점검' },
-    { result: '이미지 보안 개선', context: 'PR CI 6/6 · Trivy 검사·Smoke Test' },
+    { result: '이미지 보안 개선', context: 'PR CI 6/6 · Trivy 검사·오프라인 Smoke' },
   ],
   cases: [
     {

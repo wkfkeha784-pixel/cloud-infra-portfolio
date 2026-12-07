@@ -34,10 +34,11 @@ export default function ProjectCard({ project }: { project: Project }) {
             {home.results.map((result) => (
               <li key={result.text}>
 
-                <span>{result.text}</span>
+                <span>{result.scope === 'MY' ? '개인 · ' : '팀 · '}</span><span>{result.text}</span>
               </li>
             ))}
           </ul>
+          {home.note && <p className="implementation-scope">{home.note}</p>}
         </div>
         <Link className="text-link project-case-link" to={`/projects/${project.slug}`} aria-label={`${project.name} · ${home.linkLabel}`}>
           {home.linkLabel} <span aria-hidden="true">→</span>
