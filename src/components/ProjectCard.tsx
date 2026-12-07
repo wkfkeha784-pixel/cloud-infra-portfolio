@@ -38,7 +38,6 @@ export default function ProjectCard({ project }: { project: Project }) {
               </li>
             ))}
           </ul>
-          {home.note && <p className="implementation-scope">{home.note}</p>}
         </div>
         <Link className="text-link project-case-link" to={`/projects/${project.slug}`} aria-label={`${project.name} · ${home.linkLabel}`}>
           {home.linkLabel} <span aria-hidden="true">→</span>
