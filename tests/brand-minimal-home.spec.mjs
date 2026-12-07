@@ -21,12 +21,54 @@ for (const width of [1440, 768, 390, 320]) {
       await sidebar.getByRole('link',{name:'소개',exact:true}).click()
       await expect(page.locator('#intro')).toBeFocused()
     }else await expect(sidebar).toBeHidden()
-    const alignment = await page.locator('.hero-actions a').evaluateAll(links=>links.map(link=>{
-      const s=getComputedStyle(link),r=link.getBoundingClientRect()
-      return {display:s.display,align:s.alignItems,top:r.top,bottom:r.bottom,lineHeight:s.lineHeight}
-    }))
-    for(const item of alignment){expect(item.display).toBe('inline-flex');expect(item.align).toBe('center')}
-    for(const a of alignment)for(const b of alignment)if(Math.abs(a.top-b.top)<2)expect(Math.abs(a.bottom-b.bottom)).toBeLessThanOrEqual(2)
+    // A flex item with specified inline-flex is blockified to computed flex.
+    // Verify the flex formatting and actual link geometry, not its outer display spelling.
+    const actions = page.locator('.home-page .hero-actions')
+    const actionLinks = actions.locator('a')
+    await expect(actionLinks).toHaveCount(4)
+    for (const link of await actionLinks.all()) await expect(link).toBeVisible()
+    const layout = await actions.evaluate(el => {
+      const parent = getComputedStyle(el), bounds = el.getBoundingClientRect()
+      return {
+        display: parent.display, align: parent.alignItems, wrap: parent.flexWrap,
+        left: bounds.left, right: bounds.right,
+        items: Array.from(el.querySelectorAll('a'), link => {
+          const s = getComputedStyle(link), r = link.getBoundingClientRect()
+          return { display: s.display, align: s.alignItems, justify: s.justifyContent,
+            top: r.top, bottom: r.bottom, left: r.left, right: r.right,
+            height: r.height, width: r.width, lineHeight: s.lineHeight }
+        })
+      }
+    })
+    expect(layout.display).toBe('flex')
+    expect(layout.align).toBe('center')
+    expect(layout.wrap).toBe('wrap')
+    expect(layout.items).toHaveLength(4)
+    const minHeight = width <= 760 ? 44 : 36
+    for (const item of layout.items) {
+      expect(['flex', 'inline-flex']).toContain(item.display)
+      expect(item.align).toBe('center')
+      expect(item.justify).toBe('center')
+      expect(item.width).toBeGreaterThan(0)
+      expect(item.height).toBeGreaterThanOrEqual(minHeight - 0.5)
+      expect(Math.abs(item.height - layout.items[0].height)).toBeLessThanOrEqual(2)
+      expect(item.lineHeight).toBe(layout.items[0].lineHeight)
+      expect(item.left).toBeGreaterThanOrEqual(layout.left - 1)
+      expect(item.right).toBeLessThanOrEqual(layout.right + 1)
+    }
+    for (let i = 0; i < layout.items.length; i++) {
+      const a = layout.items[i]
+      for (const b of layout.items.slice(i + 1)) {
+        if (b.top < a.bottom && a.top < b.bottom) {
+          expect(Math.abs(a.top - b.top)).toBeLessThanOrEqual(2)
+          expect(Math.abs(a.bottom - b.bottom)).toBeLessThanOrEqual(2)
+          // The existing CSS defines an 18px column gap and an 8px row gap.
+          expect(b.left - a.right).toBeGreaterThanOrEqual(17)
+        } else {
+          expect(b.top - a.bottom).toBeGreaterThanOrEqual(7)
+        }
+      }
+    }
     const cards = page.locator('.home-page .project-card')
     await expect(cards).toHaveCount(4)
     for (const card of await cards.all()) {

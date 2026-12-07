@@ -38,3 +38,10 @@
 - 12차: 390px 증빙 실측 화면 확인, 선택 패널 확대 링크/기존 원본 링크 분리, 12개 팀 구현 주제 바로가기 및 키보드/새로고침 검사 추가. 신규 관계도 실제 캡처 및 최신 누적 CI 완료 전 다음 기능 추가를 지양하고 검증에 집중한다.
 
 - 13차 사용자 화면 피드백 반영: 중복 30초 소개 제거, 홈 데스크톱 sticky 목차, hero 링크 세로 정렬, programmatic anchor instant 이동. 기존 08b544d0 QA 137 pass/1 fail (OneReport 320px 재클릭 위치); 최신 CI에서 수정 검증 필요. 관계도 캡처 시 고정 UI를 isolated figure에서만 숨기고 실제 앵커 가림 검사는 유지. Labbit #38 보호를 위해 ProjectQuickRead 임시 null 호환; 조율 후 제거. 새 기능 확대보다 최종 검증 우선.
+
+## WP-UI-02A — 2026-12-07: 홈 링크 정렬 회귀 안정화
+- 기준 PR #43 HEAD `b0b04a79c7a2981923ee6551b6515dacbc847f36`, main `c81ff14273c44e317ec091987959214302562202`. 실제 Browser QA run 47135855340 / job 144357630614: 129 PASS / 9 FAIL. 홈 4폭 × desktop/mobile 8건은 computed display flex vs inline-flex 단일 판정 오류. Labbit 1440px next-project focus 실패 1건은 별도 WP-UI-02B로 보류.
+- Home.tsx의 4개 링크와 CSS 관련 규칙을 대조. 실제 Chromium 격리 HTML/CSS 재현에서 flex item blockification 확인; CSS에 지정된 inline-flex가 computed flex로 반환됨. 320/390px에서 모바일 목표 44px가 기존 .button/.text-link 선택자 우선순위에 밀려 36px로 남는 별도 결함도 재현. 모바일 media query의 해당 두 선택자만 맞춰 44px 복원. 제품의 다른 CSS 및 TSX 미변경.
+- tests/brand-minimal-home.spec.mjs: 기존 브랜딩, 목차, 카드 4개, overflow 및 정렬 검사 유지. 4개 링크 visibility/count, flex formatting, center/justify, line-height, 실제 높이(36/44px), 같은 줄 상하 정렬, 수평 18px/수직 8px 간격(1px 허용), 부모 범위 검증. 문자열 비교만 완화하고 geometry 검사를 강화.
+- 제한적 검증: 실제 로컬 Chromium의 관련 마크업/CSS 발췌 fixture(전체 React/Vite 앱 아님) desktop/mobile context × 1440/768/390/320 = 8/8 통과. 높이 축소, 수평 간격 제거, 세로 위치 이동, 내부 정렬 변경, non-flex, 수직 간격 제거의 6개 의도적 결함을 모두 탐지. 이 결과는 실제 전체 Playwright suite PASS가 아님. PR 업데이트 후 자동 CI/Preview 상태는 별도 실제 조회하며 이전 성공으로 대체하지 않음.
+- 다음 WP-UI-02B: Labbit 포커스 경합의 재현·원인 확정 및 최소 수정. #38 변경 6개 경로 보호, App/기존 Labbit 테스트는 이번 단계 미변경. WP-UI-03 통합 CI, WP-UI-04 콘텐츠/양 테마 시각 QA, WP-UI-05 Preview 승인, WP-UI-06 운영 반영. 사용자 승인 전 병합·운영 배포 금지. 다른 신규 기능 추가 금지. 기존 A~F 게이트 유지.

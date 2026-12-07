@@ -257,4 +257,4 @@ main .next-project a{font-size:15px;color:var(--teal)}
 .home-page .hero-projects{align-items:center}
 .home-page .hero-project-link{line-height:1.5;padding:0}
 @media(max-width:960px){.home-page .home-reading-layout{display:block;width:min(100% - 48px,820px)}.home-toc{display:none}}
-@media(max-width:760px){.home-page .home-reading-layout{width:calc(100% - 32px)}.home-page :is(#intro,#additional-projects,#qualifications){scroll-margin-top:80px}.home-page .hero-actions a{min-height:44px}}
+@media(max-width:760px){.home-page .home-reading-layout{width:calc(100% - 32px)}.home-page :is(#intro,#additional-projects,#qualifications){scroll-margin-top:80px}.home-page .hero-actions .button,.home-page .hero-actions .text-link{min-height:44px}}
