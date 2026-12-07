@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { matchPath, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
@@ -22,8 +22,15 @@ function RouteTitle() {
 
 function RouteScrollBehavior() {
   const { pathname, hash } = useLocation()
+  const initialPathname = useRef<string | null>(pathname)
 
   useLayoutEffect(() => {
+    // A fresh document without a fragment keeps native scroll and Tab order.
+    // Keep this guard through StrictMode's setup/cleanup/setup replay. Once
+    // a route or fragment changes, normal destination focus applies again.
+    if (!hash && initialPathname.current === pathname) return
+    initialPathname.current = null
+
     const target = hash
       ? document.getElementById(decodeURIComponent(hash.slice(1)))
       : document.querySelector<HTMLElement>('main h1')
