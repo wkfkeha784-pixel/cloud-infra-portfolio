@@ -25,7 +25,6 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  min-width: 320px;
   background: var(--brand-dark-canvas,#f8fafc);
   color: var(--text);
 }
